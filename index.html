@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>PROCURE360 | Jose Antonio Escobar – Operations, Supply Chain & Analytics Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --bg-body:#0b0d12; --bg-sidebar:#10131c; --bg-card:#151a25;
+      --bg-card-hover:#1c2130; --border:#242a38; --border-light:#2d3344;
+      --text-primary:#eef0f6; --text-secondary:#9aa1b0; --text-muted:#6b7280;
+      --accent-blue:#3b82f6; --accent-gold:#d4a72c; --accent-teal:#14b8a6;
+      --accent-red:#ef4444; --accent-green:#22c55e;
+      --badge-gold:#fbbf24; --badge-silver:#94a3b8; --badge-bronze:#cd7f32;
+      --shadow-sm:0 1px 2px rgba(0,0,0,0.6);
+      --shadow-card:0 4px 12px rgba(0,0,0,0.5);
+      --radius:12px; --radius-sm:8px;
+      --transition: all 0.2s ease;
+      --font-family:'Inter', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      font-family:var(--font-family); background:var(--bg-body);
+      color:var(--text-primary); display:flex; height:100vh; overflow:hidden;
+      line-height:1.4; -webkit-font-smoothing:antialiased;
+    }
+    .sidebar {
+      width:260px; background:var(--bg-sidebar); border-right:1px solid var(--border);
+      display:flex; flex-direction:column; padding:1.5rem 0; flex-shrink:0;
+      box-shadow:var(--shadow-sm);
+    }
+    .logo { padding:0 1.5rem 1.5rem; border-bottom:1px solid var(--border); margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem; }
+    .logo-icon { width:28px; height:28px; background:linear-gradient(135deg,#3b82f6,#1d4ed8); border-radius:6px; display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:0.9rem; box-shadow:0 4px 8px rgba(59,130,246,0.3); }
+    .logo-text { font-weight:700; font-size:1.2rem; letter-spacing:-0.3px; color:var(--text-primary); }
+    .nav-menu { flex:1; display:flex; flex-direction:column; gap:0.3rem; padding:0.5rem 0.8rem; }
+    .nav-item { display:flex; align-items:center; gap:0.8rem; padding:0.7rem 1rem; border-radius:var(--radius-sm); color:var(--text-secondary); font-size:0.9rem; font-weight:500; cursor:pointer; transition:var(--transition); border:1px solid transparent; }
+    .nav-item i { font-style:normal; font-size:1.1rem; opacity:0.8; }
+    .nav-item:hover { background:rgba(255,255,255,0.03); color:var(--text-primary); border-color:var(--border-light); }
+    .nav-item.active { background:rgba(59,130,246,0.12); color:white; border-color:rgba(59,130,246,0.4); font-weight:600; }
+    .nav-item.active i { opacity:1; }
+    .user-section { margin-top:auto; padding:1.2rem 1.5rem; border-top:1px solid var(--border); display:flex; align-items:center; gap:0.8rem; }
+    .user-avatar { width:36px; height:36px; background:#1e293b; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:0.9rem; color:white; border:2px solid #334155; }
+    .user-info { font-size:0.85rem; }
+    .user-name { font-weight:600; color:var(--text-primary); }
+    .user-role { color:var(--text-muted); font-size:0.75rem; }
+    .main-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 0; /* CRITICAL: Allows vertical constraint for scrolling */
+    }
+    .top-header { padding:0.8rem 1.8rem; border-bottom:1px solid var(--border); background:var(--bg-body); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; flex-shrink:0; }
+    .greeting { font-weight:600; font-size:0.95rem; color:var(--text-primary); }
+    .greeting span { color:var(--accent-blue); }
+    .header-actions { display:flex; align-items:center; gap:1.5rem; }
+    .date-badge { background:var(--bg-card); padding:0.4rem 1rem; border-radius:20px; font-size:0.8rem; color:var(--text-secondary); border:1px solid var(--border); }
+    .alert-banner {
+      margin:0.8rem 1.8rem;
+      padding:0.7rem 1.2rem;
+      background:rgba(239,68,68,0.08);
+      border:1px solid rgba(239,68,68,0.25);
+      border-radius:var(--radius-sm);
+      display:flex;
+      align-items:flex-start;
+      gap:0.6rem;
+      font-size:0.82rem;
+      font-weight:500;
+      color:#fecaca;
+      backdrop-filter:blur(4px);
+      line-height:1.55;
+      flex-shrink:0;
+    }
+    .alert-banner i { font-style:normal; font-size:1.2rem; flex-shrink:0; margin-top:1px; }
+    .alert-priority { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:#f87171; margin-right:0.3rem; }
+    .page-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 1.8rem 1.5rem;
+      min-height: 0; /* CRITICAL: flex child must have min-height to enable scroll */
+      scrollbar-width: thin;
+      scrollbar-color: #2d3344 #0b0d12;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.5rem; }
+    .kpi-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem; transition:var(--transition); box-shadow:var(--shadow-sm); }
+    .kpi-card:hover { border-color:var(--border-light); background:var(--bg-card-hover); box-shadow:var(--shadow-card); }
+    .kpi-label { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted); margin-bottom:0.5rem; font-weight:600; }
+    .kpi-value { font-size:1.8rem; font-weight:700; color:var(--text-primary); line-height:1.2; }
+    .kpi-change { font-size:0.8rem; margin-top:0.3rem; font-weight:500; }
+    .positive { color:var(--accent-green); } .negative { color:var(--accent-red); } .neutral { color:var(--text-muted); }
+    .grid-2col { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-bottom:1.5rem; }
+    .grid-3col { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+    .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem; box-shadow:var(--shadow-sm); }
+    .card-header { font-weight:600; font-size:0.95rem; margin-bottom:1rem; color:var(--text-primary); display:flex; align-items:center; justify-content:space-between; }
+    .card-subtitle { font-size:0.75rem; color:var(--text-muted); font-weight:400; }
+    .insight-box { margin-top:0.8rem; padding:0.8rem; background:rgba(59,130,246,0.05); border-left:3px solid var(--accent-blue); border-radius:6px; font-size:0.78rem; color:var(--text-secondary); line-height:1.6; }
+    .insight-box .insight-label { font-weight:700; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.4px; color:var(--accent-blue); margin-bottom:0.3rem; display:block; }
+    .insight-box.warn { background:rgba(239,68,68,0.05); border-left-color:var(--accent-red); }
+    .insight-box.warn .insight-label { color:var(--accent-red); }
+    .insight-box.success { background:rgba(34,197,94,0.05); border-left-color:var(--accent-green); }
+    .insight-box.success .insight-label { color:var(--accent-green); }
+    table { width:100%; border-collapse:collapse; font-size:0.8rem; }
+    th { text-align:left; padding:0.6rem 0.4rem; border-bottom:1px solid var(--border); color:var(--text-muted); font-weight:600; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.4px; }
+    td { padding:0.55rem 0.4rem; border-bottom:1px solid rgba(255,255,255,0.04); color:var(--text-secondary); }
+    .badge { display:inline-block; padding:0.2rem 0.6rem; border-radius:12px; font-weight:600; font-size:0.7rem; text-transform:uppercase; }
+    .badge-gold { background:rgba(251,191,36,0.15); color:#fcd34d; border:1px solid rgba(251,191,36,0.3); }
+    .badge-silver { background:rgba(148,163,184,0.15); color:#cbd5e1; border:1px solid rgba(148,163,184,0.3); }
+    .badge-bronze { background:rgba(205,127,50,0.15); color:#e4a16f; border:1px solid rgba(205,127,50,0.3); }
+    .badge-risk-high { background:rgba(239,68,68,0.2); color:#fecaca; }
+    .badge-risk-medium { background:rgba(234,179,8,0.2); color:#fde047; }
+    .badge-risk-low { background:rgba(34,197,94,0.2); color:#bbf7d0; }
+    .chart-container { position:relative; width:100%; height:260px; margin-top:0.5rem; }
+    .chart-container-sm { height:200px; }
+    .flex-between { display:flex; justify-content:space-between; align-items:center; }
+    .treemap { display:flex; flex-wrap:wrap; width:100%; height:240px; border-radius:8px; overflow:hidden; }
+    .tree-block { display:flex; align-items:center; justify-content:center; font-weight:600; font-size:0.7rem; color:white; border:1px solid rgba(0,0,0,0.3); transition:0.2s; }
+    .scenario-slider { width:100%; margin:0.8rem 0; }
+    button { background:var(--accent-blue); color:white; border:none; padding:0.5rem 1rem; border-radius:6px; font-weight:500; cursor:pointer; transition:0.2s; }
+    button:hover { background:#2563eb; }
+    @media (max-width:1200px) { .kpi-grid { grid-template-columns:repeat(2,1fr); } .grid-2col,.grid-3col { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">P3</div>
+    <div class="logo-text">PROCURE360</div>
+  </div>
+  <div class="nav-menu" id="navMenu">
+    <div class="nav-item active" data-page="command"><i>⌘</i> Command Center</div>
+    <div class="nav-item" data-page="analytics"><i>📊</i> Analytics</div>
+    <div class="nav-item" data-page="suppliers"><i>🏭</i> Supplier Performance</div>
+    <div class="nav-item" data-page="contracts"><i>📄</i> Contract Intelligence</div>
+    <div class="nav-item" data-page="pricing"><i>💰</i> Pricing & Margin</div>
+    <div class="nav-item" data-page="risk"><i>⚠️</i> Risk & Resilience</div>
+    <div class="nav-item" data-page="savings"><i>📈</i> Savings Engine</div>
+    <div class="nav-item" data-page="demand"><i>📦</i> Demand & Inventory</div>
+    <div class="nav-item" data-page="governance"><i>⚖️</i> Governance & SOP</div>
+  </div>
+  <div class="user-section">
+    <div class="user-avatar">JE</div>
+    <div class="user-info">
+      <div class="user-name">Jose Antonio Escobar</div>
+      <div class="user-role">Operations, Supply Chain & Analytics</div>
+    </div>
+  </div>
+</div>
+
+<div class="main-panel">
+  <div class="top-header">
+    <div class="greeting">Good morning, <span>Jose Antonio</span></div>
+    <div class="header-actions">
+      <div class="date-badge">📅 June 15, 2026</div>
+      <div style="color:var(--text-secondary);">Operations & Supply Chain Portfolio</div>
+    </div>
+  </div>
+  <div class="alert-banner" id="alertBanner">
+    <i>⚠️</i>
+    <span id="alertText"><span class="alert-priority">Priority:</span> Strategic steel supplier in Southeast Asia reporting 14-day lead time extension — estimated inventory exposure of $2.3M on cold-rolled coil. <strong>Action required:</strong> accelerate buffer stock PO for 3 critical SKUs by June 18. Separately, 2 logistics contracts ($4.1M combined) expire within 30 days — negotiation team to begin re-pricing by end of this week to avoid unplanned spot-market exposure in Q3.</span>
+  </div>
+
+  <div class="page-container" id="pageContainer">
+    <!-- COMMAND CENTER -->
+    <div class="page active" id="page-command">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Total Annual Spend</div><div class="kpi-value">$487.2M</div><div class="kpi-change neutral">vs $462M budget (+5.5% over)</div></div>
+        <div class="kpi-card"><div class="kpi-label">Procurement Savings YTD</div><div class="kpi-value">$14.3M</div><div class="kpi-change positive">+12% vs target — logistics renegotiation primary driver</div></div>
+        <div class="kpi-card"><div class="kpi-label">Purchase Price Variance</div><div class="kpi-value">-2.1%</div><div class="kpi-change positive">Favorable — commodity index softening in Q2</div></div>
+        <div class="kpi-card"><div class="kpi-label">Inventory Turns</div><div class="kpi-value">8.4x</div><div class="kpi-change positive">+0.7x YoY — supplier consolidation enabled safety stock reduction</div></div>
+        <div class="kpi-card"><div class="kpi-label">Supplier Risk Index</div><div class="kpi-value">62/100</div><div class="kpi-change negative">↑5 pts QoQ — single-source concentration in steel & logistics</div></div>
+        <div class="kpi-card"><div class="kpi-label">Avg Lead Time</div><div class="kpi-value">23.4 days</div><div class="kpi-change negative">+8% MoM — steel supplier delay (SE Asia origin)</div></div>
+        <div class="kpi-card"><div class="kpi-label">Active Suppliers</div><div class="kpi-value">286</div><div class="kpi-change neutral">4 new strategic partners onboarded in Q2</div></div>
+        <div class="kpi-card"><div class="kpi-label">Forecast Accuracy</div><div class="kpi-value">82%</div><div class="kpi-change negative">DTC channel bias widening — requires demand sensing recalibration</div></div>
+      </div>
+      <div class="grid-2col">
+        <div class="card"><div class="card-header">Spend Trend (12M)<span class="card-subtitle">$M</span></div><div class="chart-container"><canvas id="spendTrendChart"></canvas></div><div class="insight-box"><span class="insight-label">What happened</span>Spend rose 2.1% MoM in June to $45.3M — the highest monthly total in the trailing 12-month period. Year-to-date cumulative spend now stands at $487.2M vs $462M budget, a 5.5% overage.<br><br><span class="insight-label">Why</span>The increase is driven by two factors: (1) logistics cost inflation of +3.4% in Q2 as fuel surcharges re-priced across all lanes, and (2) accelerated raw material purchasing ahead of anticipated tariff adjustments on imported steel effective Q3.<br><br><span class="insight-label">Recommended action</span>Complete the Q3 demand forecast refresh by June 20. Evaluate whether the tariff-driven restock is net-positive against holding cost, or whether it is creating excess inventory in the MRO category (currently $4.8M above optimal).</div></div>
+        <div class="card"><div class="card-header">Savings Realization<span class="card-subtitle">$M</span></div><div class="chart-container"><canvas id="savingsChart"></canvas></div><div class="insight-box success"><span class="insight-label">What happened</span>Procurement savings accelerated to $1.4M in June, bringing YTD total to $14.3M — 112% of the annual target achieved by mid-year. The Q2 average of $1.43M/month exceeds the Q1 average of $1.33M/month by 7.5%.<br><br><span class="insight-label">Why</span>The acceleration is primarily linked to the global logistics contract renewal completed in April (achieving 14% rate reduction vs prior terms) and a SKU rationalization initiative that consolidated 120 SKUs across 3 categories, eliminating redundant sourcing overhead.<br><br><span class="insight-label">Recommended action</span>Replicate the logistics renegotiation methodology for the facility maintenance services category — current pricing is 18% above market benchmarks. Target $2.1M incremental savings opportunity in H2.</div></div>
+      </div>
+      <div class="grid-2col">
+        <div class="card"><div class="card-header">Supplier Category Breakdown</div><div class="chart-container"><canvas id="categoryPieChart"></canvas></div></div>
+        <div class="card"><div class="card-header">Risk Heatmap (Category vs Supplier)</div><div class="chart-container" id="riskHeatmapContainer"></div><div class="insight-box warn"><span class="insight-label">What happened</span>Raw Materials and Logistics categories carry high concentration risk. Three suppliers currently account for 62% of total steel spend.<br><br><span class="insight-label">Why</span>Historical procurement strategy favored single-source arrangements for cost efficiency. This created structural dependency that is now materializing as lead time and financial exposure risk.<br><br><span class="insight-label">Recommended action</span>Advance dual-source qualification for cold-rolled steel (target: 2 alternate suppliers qualified by end of Q3). Prioritize the Logistics category for contract renegotiation before the 2 expiring agreements lapse in 30 days.</div></div>
+      </div>
+    </div>
+
+    <!-- PROCUREMENT ANALYTICS -->
+    <div class="page" id="page-analytics">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Top Supplier Spend</div><div class="kpi-value">$68.4M</div><div class="kpi-change neutral">Strategic Steel Supplier (single source for cold-rolled)</div></div>
+        <div class="kpi-card"><div class="kpi-label">Top Category Spend</div><div class="kpi-value">Raw Materials</div><div class="kpi-change neutral">38% of total ($185.1M)</div></div>
+        <div class="kpi-card"><div class="kpi-label">Highest Business Unit</div><div class="kpi-value">Industrial Division</div><div class="kpi-change neutral">$210M — 43% of portfolio spend</div></div>
+        <div class="kpi-card"><div class="kpi-label">Contract Structure</div><div class="kpi-value">73% Fixed</div><div class="kpi-change positive">Spot buy exposure reduced from 34% to 27% YoY</div></div>
+      </div>
+      <div class="grid-2col">
+        <div class="card"><div class="card-header">Pareto Analysis (Spend by Supplier)</div><div class="chart-container"><canvas id="paretoChart"></canvas></div><div class="insight-box"><span class="insight-label">What happened</span>The top 4 suppliers capture 55% of total spend ($269.7M). The top 7 represent 79% of spend, indicating a moderately concentrated supply base.<br><br><span class="insight-label">Why</span>Consolidation was intentional — negotiated volume commitments enabled better pricing. However, 2 of the top 4 suppliers are single-source for critical materials, creating unacceptable dependency risk.<br><br><span class="insight-label">Recommended action</span>Pursue supplier consolidation to reduce 7 core suppliers to 5 for the MRO and Professional Services categories. Estimated consolidation savings: $6.2M annually. Simultaneously expand the approved supplier list for Raw Materials to eliminate single-source exposure on 3 critical items.</div></div>
+        <div class="card"><div class="card-header">Spend Treemap</div><div class="treemap" id="treemapContainer"></div></div>
+      </div>
+    </div>
+
+    <!-- SUPPLIER PERFORMANCE -->
+    <div class="page" id="page-suppliers">
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-header">Supplier Scorecard (Top Performers)<span class="card-subtitle">Procurement Health Index</span></div>
+        <table id="supplierTable">
+          <thead><tr><th>Supplier</th><th>On-Time Delivery</th><th>Quality Score</th><th>Cost Compet.</th><th>Invoice Acc.</th><th>Responsive.</th><th>Compliance</th><th>Index</th><th>Tier</th></tr></thead>
+          <tbody></tbody>
+         </table>
+        <div class="insight-box"><span class="insight-label">What happened</span>Supplier A (Electronics) and Supplier C (Specialty Metals) maintain Gold-tier status with index scores above 94. Supplier G (Regional Maintenance Vendor) and Supplier E (SE Asia Steel Partner) are classified Bronze — Supplier E dropped from Silver due to a 14-point decline in on-time delivery over 2 quarters.<br><br><span class="insight-label">Why</span>Supplier E's delivery decline correlates with port congestion at origin and a reported labor dispute at their primary manufacturing facility. Supplier G's cost competitiveness score declined as they have not been re-bid in 18 months.<br><br><span class="insight-label">Recommended action</span>(1) Initiate a formal supplier development plan for Supplier E with weekly delivery tracking and a 60-day performance improvement window. If no improvement, activate dual-source qualification with a secondary SE Asia steel supplier. (2) Issue an RFP for regional maintenance services to establish competitive market pricing and bring Supplier G's cost index back above 85.</div></div>
+      <div class="grid-2col">
+        <div class="card"><div class="card-header">Vendor Risk Matrix</div><div class="chart-container"><canvas id="riskMatrixChart"></canvas></div></div>
+        <div class="card"><div class="card-header">Supplier Dependency Matrix</div><div class="chart-container" id="dependencyMatrix"></div><div class="insight-box warn"><span class="insight-label">What happened</span>The Strategic Steel Supplier is the sole approved source for cold-rolled steel across 3 product lines. Any disruption — quality failure, logistics delay, or financial distress — could halt production.<br><br><span class="insight-label">Estimated impact</span>Idle capacity on 3 production lines, affecting $28M in quarterly revenue and $4.2M in quarterly contribution margin.<br><br><span class="insight-label">Recommended action</span>Qualify one alternate cold-rolled steel supplier by end of Q3. In the interim, build 3 weeks of safety stock on the 5 highest-velocity SKUs currently single-sourced (inventory cost: ~$1.8M, vs $28M quarterly revenue exposure).</div></div>
+      </div>
+    </div>
+
+    <!-- CONTRACT INTELLIGENCE -->
+    <div class="page" id="page-contracts">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Expiring &lt;90 Days</div><div class="kpi-value">7</div><div class="kpi-change negative">$12.3M spend at risk of spot-market repricing</div></div>
+        <div class="kpi-card"><div class="kpi-label">Renewals This Quarter</div><div class="kpi-value">14</div><div class="kpi-change neutral">6 in active negotiation, 8 pending kickoff</div></div>
+        <div class="kpi-card"><div class="kpi-label">Negotiated Savings</div><div class="kpi-value">$5.1M</div><div class="kpi-change positive">+8% improvement vs previous contract terms</div></div>
+        <div class="kpi-card"><div class="kpi-label">Contract Compliance</div><div class="kpi-value">96%</div><div class="kpi-change positive">Audit-ready — 2 minor deviations under review</div></div>
+      </div>
+      <div class="grid-2col">
+        <div class="card"><div class="card-header">Contract Lifecycle Pipeline</div><div class="chart-container"><canvas id="contractPipelineChart"></canvas></div><div class="insight-box warn"><span class="insight-label">What happened</span>2 logistics contracts expiring within 30 days represent $4.1M in annual spend. These cover regional and international freight forwarding across 4 business units. 1 additional contract (IT hardware maintenance, $1.2M) expires in 45 days with no renewal discussion initiated.<br><br><span class="insight-label">Why</span>The logistics contracts were extended on interim terms 6 months ago while a broader category strategy review was completed. The review concluded in May but the renewal team has not yet re-engaged the incumbent.<br><br><span class="insight-label">Recommended action</span>Schedule negotiation kickoff with the Global Logistics Partner by June 18. Present the alternative supplier pricing (already obtained) as the negotiation baseline. Target: 10-14% rate reduction vs current terms, saving $410K-$574K annually. Begin IT hardware contract review by June 22.</div></div>
+        <div class="card"><div class="card-header">Savings Realization Tracker</div><div class="chart-container"><canvas id="savingsRealizationChart"></canvas></div></div>
+      </div>
+    </div>
+
+    <!-- PRICING & MARGIN -->
+    <div class="page" id="page-pricing">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Gross Margin</div><div class="kpi-value">34.2%</div><div class="kpi-change positive">+0.8pp QoQ — best quarterly margin in 18 months</div></div>
+        <div class="kpi-card"><div class="kpi-label">COGS (12M Rolling)</div><div class="kpi-value">$321.8M</div><div class="kpi-change neutral">Reflects volume growth + inflation offset by procurement gains</div></div>
+        <div class="kpi-card"><div class="kpi-label">Purchase Price Variance</div><div class="kpi-value">-1.7%</div><div class="kpi-change positive">Favorable — commodity softening in steel & resin</div></div>
+        <div class="kpi-card"><div class="kpi-label">Cost Inflation Impact</div><div class="kpi-value">+2.4%</div><div class="kpi-change negative">Logistics (+3.4%) and energy (+2.1%) primary drivers</div></div>
+      </div>
+      <div class="grid-2col">
+        <div class="card">
+          <div class="card-header">Margin Bridge (YoY)</div>
+          <div class="chart-container"><canvas id="marginBridgeChart"></canvas></div>
+          <div class="insight-box"><span class="insight-label">What happened</span>Gross margin improved 0.8 percentage points year-over-year, moving from 33.4% to 34.2%. This represents approximately $3.9M in incremental contribution margin on trailing 12-month revenue.<br><br><span class="insight-label">Why — Margin Drivers</span>Procurement savings contributed +1.2pp (contract renegotiations, supplier consolidation), product mix shift to higher-margin SKUs added +0.2pp, and favorable volume leverage added +0.3pp. These gains were partially offset by logistics inflation (-0.4pp) and energy cost increases (-0.1pp). Net favorable price variance in raw materials (+0.6pp) reflects Q2 commodity softening that has not yet been passed through to customer pricing.<br><br><span class="insight-label">Recommended action</span>Capture the favorable commodity window by accelerating fixed-price contracts for steel and logistics before Q3 repricing. The current -1.7% price variance may reverse if tariff measures are implemented — locking in rates now protects the 0.8pp margin gain achieved this year.</div>
+        </div>
+        <div class="card">
+          <div class="card-header">Supplier Cost Pass-Through Scenario</div>
+          <input type="range" id="costSlider" min="0" max="10" value="5" step="0.5" class="scenario-slider">
+          <div>If supplier cost increases <strong id="scenarioCostLabel">5%</strong> → Margin impact: <strong id="scenarioMarginImpact" style="color:#ef4444;">-2.1pp</strong></div>
+          <div class="insight-box" style="margin-top:0.5rem;"><span class="insight-label">Scenario interpretation</span>At a 5% supplier cost increase across all categories, EBITDA declines approximately $4.8M annually. The highest-sensitivity categories are Raw Materials (38% of spend, 0.42pp margin impact per 1% cost increase) and Logistics (18% of spend, 0.18pp margin impact per 1% increase). The sensitivity is asymmetric: a 5% cost increase reduces margin by 2.1pp, but a 5% cost decrease only recovers 1.8pp due to pass-through timing lag.<br><br><span class="insight-label">Recommended hedge</span>Accelerate fixed-price contracts for steel and logistics (covering ~60% of exposure). Implement quarterly cost-review triggers that escalate to VP Operations when category-level inflation exceeds 3% on a trailing 90-day basis.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RISK & RESILIENCE -->
+    <div class="page" id="page-risk">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Single-Source Exposure</div><div class="kpi-value">$94M</div><div class="kpi-change negative">19% of total spend — 3 critical material categories</div></div>
+        <div class="kpi-card"><div class="kpi-label">Geographic Risk</div><div class="kpi-value">High</div><div class="kpi-change negative">SE Asia 37%, China 28% — 65% of direct materials from 2 regions</div></div>
+        <div class="kpi-card"><div class="kpi-label">Supplier Financial Risk</div><div class="kpi-value">2 At-Risk</div><div class="kpi-change negative">D&B scores below 50 — financial monitoring active</div></div>
+        <div class="kpi-card"><div class="kpi-label">Lead Time Volatility</div><div class="kpi-value">+22%</div><div class="kpi-change negative">SE Asia steel supplier — port congestion + labor disruption</div></div>
+      </div>
+      <div class="grid-2col">
+        <div class="card"><div class="card-header">Country Exposure Map (Risk Score)</div><div class="chart-container"><canvas id="countryRiskChart"></canvas></div></div>
+        <div class="card">
+          <div class="card-header">Supplier Financial Health Details</div>
+          <table>
+            <thead><tr><th>Supplier</th><th>D&B Score</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>SE Asia Steel Partner</td><td style="color:#ef4444;">48</td><td><span class="badge badge-risk-high">Monitor</span></td></tr>
+              <tr><td>Regional Chemical Supplier</td><td>52</td><td><span class="badge badge-risk-medium">Caution</span></td></tr>
+            </tbody>
+          </table>
+          <div class="insight-box warn"><span class="insight-label">What happened</span>The SE Asia Steel Partner's D&B score declined from 58 to 48 over the past 2 quarters, driven by a deteriorating liquidity ratio and increasing accounts receivable aging. The Regional Chemical Supplier sits at 52 — still above the 50-risk threshold but trending downward.<br><br><span class="insight-label">Why</span>The SE Asia partner's financial stress is linked to customer concentration risk (our account represents approximately 30% of their revenue) and deferred capital investment. The chemical supplier's decline reflects a broader sector downturn.<br><br><span class="insight-label">Recommended action</span>Dual-source qualification is underway for the steel category — current timeline is 12 weeks to approved alternate. In the interim: (1) reduce payment terms from Net 60 to Net 45 to support the supplier's cash flow without increasing our risk; (2) request quarterly financial statements and D&B monitoring alerts; (3) for the chemical supplier, issue a formal RFQ to establish 2 backup sources within 8 weeks.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAVINGS ENGINE -->
+    <div class="page" id="page-savings">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Realized Savings</div><div class="kpi-value">$14.3M</div><div class="kpi-change positive">YTD, 112% of annual plan — on track for $27M+ by year-end</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pipeline Savings</div><div class="kpi-value">$8.7M</div><div class="kpi-change neutral">Currently in negotiation across 6 categories</div></div>
+        <div class="kpi-card"><div class="kpi-label">Consolidation Potential</div><div class="kpi-value">$6.2M</div><div class="kpi-change positive">Reduce 15 suppliers to 8 in MRO & Professional Services</div></div>
+        <div class="kpi-card"><div class="kpi-label">Negotiation ROI</div><div class="kpi-value">4.8x</div><div class="kpi-change positive">$4.80 saved per $1 invested in procurement team time</div></div>
+      </div>
+      <div class="grid-2col">
+        <div class="card"><div class="card-header">Savings Funnel</div><div class="chart-container"><canvas id="savingsFunnelChart"></canvas></div><div class="insight-box"><span class="insight-label">What happened</span>$22M in savings opportunities were identified in H1. Of these, $15M were qualified and entered active negotiation. $8.7M remains in the negotiation phase, while $14.3M has been realized (some carried forward from prior-year pipeline).<br><br><span class="insight-label">Why — Funnel drop-off</span>The $7M gap between qualified ($15M) and pipeline ($8.7M) reflects opportunities that were either de-scoped due to operational constraints or re-prioritized when commodity prices moved favorably, reducing the urgency of renegotiation.<br><br><span class="insight-label">Recommended action</span>Re-evaluate the $7M de-scoped opportunities — $3.5M may be re-qualifiable now that Q2 commodity trends have stabilized. Prioritize the facility maintenance services renegotiation ($2.1M opportunity) for immediate action in June.</div></div>
+        <div class="card"><div class="card-header">Opportunity Pipeline</div><div class="chart-container"><canvas id="opportunityPipelineChart"></canvas></div></div>
+      </div>
+    </div>
+
+    <!-- DEMAND & INVENTORY -->
+    <div class="page" id="page-demand">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Forecast Accuracy</div><div class="kpi-value">82%</div><div class="kpi-change negative">DTC channel accuracy at 68% — dragging portfolio average</div></div>
+        <div class="kpi-card"><div class="kpi-label">Forecast Bias</div><div class="kpi-value">+8%</div><div class="kpi-change negative">Systematic over-forecasting in DTC channel</div></div>
+        <div class="kpi-card"><div class="kpi-label">Inventory Turns</div><div class="kpi-value">8.4x</div><div class="kpi-change positive">+0.7x YoY — supplier consolidation enabled stock reduction</div></div>
+        <div class="kpi-card"><div class="kpi-label">Days of Supply</div><div class="kpi-value">43</div><div class="kpi-change neutral">Within target range (40-45 days)</div></div>
+        <div class="kpi-card"><div class="kpi-label">Fill Rate</div><div class="kpi-value">96.2%</div><div class="kpi-change positive">Top-tier customers above 98% SLA commitment</div></div>
+        <div class="kpi-card"><div class="kpi-label">Stockout Risk</div><div class="kpi-value">3 SKUs</div><div class="kpi-change negative">Cold-rolled steel, specialty fasteners, adhesive compounds</div></div>
+        <div class="kpi-card"><div class="kpi-label">Excess Inventory</div><div class="kpi-value">$4.8M</div><div class="kpi-change negative">Concentrated in MRO spares & IT equipment</div></div>
+        <div class="kpi-card"><div class="kpi-label">Inventory Coverage</div><div class="kpi-value">1.4x</div><div class="kpi-change neutral">Safety stock ratio — within acceptable range</div></div>
+      </div>
+      <div class="grid-2col">
+        <div class="card"><div class="card-header">Forecast Accuracy Trend by Channel</div><div class="chart-container"><canvas id="forecastAccuracyChart"></canvas></div><div class="insight-box warn"><span class="insight-label">What happened</span>DTC channel forecast accuracy dropped from 80% to 68% over the trailing 12 months. The B2B channel remains stable at 93%. The DTC channel now represents 35% of total volume, so its accuracy drag reduces portfolio-level accuracy to 82%.<br><br><span class="insight-label">Why</span>DTC demand is increasingly driven by promotional campaigns and flash sales that are planned outside the demand planning cycle. The current statistical forecasting model captures baseline demand but cannot anticipate promotion-driven spikes of 30-50% above baseline. Additionally, DTC lead times are shorter (3-5 days vs 14-21 days for B2B), compressing the correction window.<br><br><span class="insight-label">Recommended action</span>(1) Integrate promotional calendar data into the demand planning workflow — require marketing to lock promotional plans 45 days in advance. (2) Evaluate ML-driven demand sensing tools that incorporate real-time POS signals. Estimated investment: $120K/year, projected benefit: $800K-$1.2M in reduced excess inventory and stockout cost. (3) Separately address the $4.8M excess in MRO & IT spares — 40% is eligible for vendor-managed inventory conversion, and 25% can be liquidated through secondary channels.</div></div>
+        <div class="card"><div class="card-header">Inventory Health Matrix</div><div class="chart-container"><canvas id="inventoryHealthChart"></canvas></div><div class="insight-box"><span class="insight-label">What happened</span>The scatter plot identifies 3 inventory states: Healthy (high turns, high fill rate), Excess (low turns, high fill rate), and Stockout Risk (high turns, low fill rate). The 2 excess clusters represent MRO spares and IT equipment. The 2 stockout-risk items are specialty fasteners and adhesive compounds used in 2 production lines.<br><br><span class="insight-label">Recommended action</span>For the stockout-risk items: place expedite POs immediately (lead time 5-7 days from regional supplier) at an incremental cost of ~$18K to prevent $210K in potential production downtime. For the excess inventory: initiate a liquidation review and propose VMI arrangements for the MRO category to the top 3 maintenance vendors by July 1.</div></div>
+      </div>
+    </div>
+
+    <!-- GOVERNANCE & SOP -->
+    <div class="page" id="page-governance">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">PO Compliance</div><div class="kpi-value">98.5%</div><div class="kpi-change positive">+0.3pp — non-compliant POs reduced from 2.1% to 1.5%</div></div>
+        <div class="kpi-card"><div class="kpi-label">Approval SLA</div><div class="kpi-value">4.2h</div><div class="kpi-change positive">Well under the 8-hour target — process automation effect</div></div>
+        <div class="kpi-card"><div class="kpi-label">Procurement Cycle Time</div><div class="kpi-value">2.1 days</div><div class="kpi-change neutral">Stable — from requisition to PO issuance</div></div>
+        <div class="kpi-card"><div class="kpi-label">Audit Readiness</div><div class="kpi-value">92%</div><div class="kpi-change positive">3 minor findings open from Q1 audit — remediation in progress</div></div>
+      </div>
+      <div class="card"><div class="card-header">Approval Performance & Workflow Tracking</div><div class="chart-container"><canvas id="approvalChart"></canvas></div><div class="insight-box"><span class="insight-label">What happened</span>Average approval time improved from 4.5 hours (Week 1) to 4.2 hours (Week 4), reflecting the impact of the automated routing rules implemented in May. PO compliance increased by 0.3 percentage points as the system now blocks non-compliant purchase requests before submission.<br><br><span class="insight-label">Why</span>The Q1 audit identified 3 control gaps: (1) non-catalog purchases processed without mandatory 3-quote documentation, (2) split POs circumventing the $50K approval threshold, and (3) expired contract references on 4 active POs. The automated workflow now enforces catalog compliance, PO aggregation rules, and contract validity checks.<br><br><span class="insight-label">Recommended action</span>Close the 3 remaining audit findings by June 30 to achieve a clean audit posture for the mid-year review. The 92% readiness score will reach 98%+ once these findings are remediated. Consider extending the automated workflow to the facility maintenance PO category (currently manual) — estimated 15% reduction in cycle time and 100% compliance lift.</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // Navigation
+    const navItems = document.querySelectorAll('.nav-item');
+    const pages = document.querySelectorAll('.page');
+    function switchPage(pageId) {
+      pages.forEach(p => p.classList.remove('active'));
+      document.getElementById(`page-${pageId}`).classList.add('active');
+      navItems.forEach(n => n.classList.remove('active'));
+      document.querySelector(`.nav-item[data-page="${pageId}"]`).classList.add('active');
+      document.getElementById('pageContainer').scrollTop = 0;
+    }
+    navItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        const page = e.currentTarget.dataset.page;
+        switchPage(page);
+      });
+    });
+
+    // Realistic data
+    const months = ['Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'];
+    const spendData = [41.2,42.5,39.8,43.1,40.5,44.0,42.8,41.5,43.9,42.0,44.5,45.3];
+    const savingsData = [1.1,1.3,1.0,1.4,1.2,1.5,1.3,1.2,1.4,1.3,1.6,1.4];
+    const categories = ['Raw Materials','Logistics','MRO','IT & Software','Professional Services','Facilities'];
+    const catSpend = [185.1,87.7,63.3,48.7,53.2,49.2];
+
+    const supplierData = [
+      {name:'Strategic Steel Supplier', delivery:96, quality:94, cost:88, invoice:99, resp:92, comp:97, index:94.3, tier:'Gold'},
+      {name:'Global Logistics Partner', delivery:91, quality:89, cost:82, invoice:94, resp:90, comp:88, index:89.0, tier:'Silver'},
+      {name:'Specialty Metals Supplier', delivery:97, quality:96, cost:91, invoice:98, resp:95, comp:99, index:96.0, tier:'Gold'},
+      {name:'Regional Chemical Supplier', delivery:84, quality:88, cost:79, invoice:91, resp:85, comp:82, index:84.8, tier:'Bronze'},
+      {name:'SE Asia Steel Partner', delivery:78, quality:81, cost:74, invoice:85, resp:80, comp:76, index:79.0, tier:'Bronze'},
+      {name:'Facility Maintenance Vendor', delivery:93, quality:92, cost:85, invoice:96, resp:91, comp:94, index:91.8, tier:'Silver'},
+      {name:'Precision Components Co.', delivery:89, quality:90, cost:83, invoice:92, resp:88, comp:90, index:88.7, tier:'Silver'},
+    ];
+
+    Chart.defaults.color = '#9aa1b0';
+    Chart.defaults.borderColor = '#242a38';
+
+    // COMMAND CENTER
+    new Chart(document.getElementById('spendTrendChart'), {
+      type: 'line', data: { labels:months, datasets:[{ label:'Spend $M', data:spendData, borderColor:'#3b82f6', backgroundColor:'rgba(59,130,246,0.05)', tension:0.3, fill:true }] },
+      options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} }
+    });
+    new Chart(document.getElementById('savingsChart'), {
+      type: 'bar', data: { labels:months, datasets:[{ label:'Savings $M', data:savingsData, backgroundColor:'#14b8a6' }] },
+      options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} }
+    });
+    new Chart(document.getElementById('categoryPieChart'), {
+      type: 'doughnut', data: { labels:categories, datasets:[{ data:catSpend, backgroundColor:['#3b82f6','#f59e0b','#14b8a6','#8b5cf6','#ec4899','#64748b'] }] },
+      options: { responsive:true, maintainAspectRatio:false }
+    });
+    document.getElementById('riskHeatmapContainer').innerHTML = `
+      <table style="font-size:0.7rem;"><tr><th>Category</th><th>Low Risk</th><th>Medium</th><th>High</th></tr>
+      <tr><td>Raw Materials</td><td>2</td><td>4</td><td style="color:#ef4444;font-weight:bold;">3 — Strategic Steel, SE Asia Steel, Regional Chemical</td></tr>
+      <tr><td>Logistics</td><td>5</td><td>2</td><td>1 — Regional Freight Partner</td></tr>
+      </table>`;
+
+    // ANALYTICS
+    new Chart(document.getElementById('paretoChart'), {
+      type: 'bar', data: {
+        labels: ['Strategic Steel','Global Logistics','Spec. Metals','Reg. Chemical','SE Asia Steel','Facility Maint.','Precision Comp.'],
+        datasets: [
+          { label:'Spend $M', data:[68.4,52.1,41.3,29.8,22.5,18.7,15.2], backgroundColor:'#3b82f6', yAxisID:'y' },
+          { label:'Cumulative %', data:[68.4,120.5,161.8,191.6,214.1,232.8,248.0].map(v=>v/248*100), type:'line', borderColor:'#f59e0b', yAxisID:'y1', tension:0.2, fill:false }
+        ]
+      },
+      options: { scales: { y:{beginAtZero:true, position:'left'}, y1:{position:'right', grid:{display:false}, min:0, max:100} }, responsive:true, maintainAspectRatio:false }
+    });
+    const treemapDiv = document.getElementById('treemapContainer');
+    const treeData = [
+      {label:'Raw Mat.', value:185, color:'#3b82f6'},{label:'Logistics', value:88, color:'#f59e0b'},
+      {label:'MRO', value:63, color:'#14b8a6'},{label:'IT', value:49, color:'#8b5cf6'},
+      {label:'Prof. Svcs', value:53, color:'#ec4899'},{label:'Facilities', value:49, color:'#64748b'}
+    ];
+    const totalTree = treeData.reduce((s,i)=>s+i.value,0);
+    treemapDiv.innerHTML = treeData.map(d => {
+      const pct = (d.value/totalTree)*100;
+      return `<div class="tree-block" style="width:${pct}%; background:${d.color};">${d.label}<br>$${d.value}M</div>`;
+    }).join('');
+
+    // SUPPLIERS
+    const tbody = document.querySelector('#supplierTable tbody');
+    supplierData.forEach(s => {
+      const tierClass = s.tier==='Gold'?'badge-gold':s.tier==='Silver'?'badge-silver':'badge-bronze';
+      tbody.innerHTML += `<tr><td>${s.name}</td><td>${s.delivery}%</td><td>${s.quality}%</td><td>${s.cost}%</td><td>${s.invoice}%</td><td>${s.resp}%</td><td>${s.comp}%</td><td><strong>${s.index}</strong></td><td><span class="badge ${tierClass}">${s.tier}</span></td></tr>`;
+    });
+
+    new Chart(document.getElementById('riskMatrixChart'), {
+      type: 'bubble', data: {
+        datasets: [{
+          label: 'Suppliers', data: [
+            {x:85,y:92,r:15},{x:72,y:78,r:12},
+            {x:90,y:88,r:18},{x:68,y:65,r:10},
+            {x:55,y:50,r:14},{x:80,y:82,r:11}
+          ], backgroundColor: '#3b82f6cc'
+        }]
+      },
+      options: { scales: { x:{title:{text:'Business Impact'}}, y:{title:{text:'Supplier Risk'}} }, responsive:true, maintainAspectRatio:false }
+    });
+    document.getElementById('dependencyMatrix').innerHTML = `
+      <table style="width:100%"><thead><tr><th>Material</th><th>Supplier</th><th>Single Source</th><th>Revenue at Risk</th></tr></thead>
+      <tbody>
+      <tr><td>Cold-Rolled Steel</td><td>Strategic Steel Supplier</td><td style="color:#ef4444;">Yes</td><td>$28M/qtr</td></tr>
+      <tr><td>Specialty Chemicals</td><td>Regional Chemical Supplier</td><td>No (2 alternates)</td><td>—</td></tr>
+      <tr><td>Precision Fasteners</td><td>Precision Components Co.</td><td style="color:#ef4444;">Yes</td><td>$6M/qtr</td></tr>
+      </tbody></table>`;
+
+    // CONTRACTS
+    new Chart(document.getElementById('contractPipelineChart'), {
+      type: 'bar', data: { labels:['Expired','30d','60d','90d','120d+'], datasets:[{ data:[2,3,2,5,12], backgroundColor:['#ef4444','#f59e0b','#f59e0b','#3b82f6','#14b8a6'] }] },
+      options: { responsive:true, maintainAspectRatio:false }
+    });
+    new Chart(document.getElementById('savingsRealizationChart'), {
+      type: 'line', data: { labels:months, datasets:[{ data:[0.8,0.9,1.1,1.2,1.0,1.3,1.4,1.2,1.5,1.4,1.6,1.7], borderColor:'#14b8a6' }] },
+      options: { responsive:true, maintainAspectRatio:false }
+    });
+
+    // PRICING
+    new Chart(document.getElementById('marginBridgeChart'), {
+      type: 'bar', data: {
+        labels: ['Last Year','Volume','Price','Mix','Procurement Savings','Logistics Inflation','Current Margin'],
+        datasets: [{ data:[33.4,0.3,-0.1,0.2,1.2,-0.4,34.2], backgroundColor: ['#64748b','#3b82f6','#ef4444','#3b82f6','#22c55e','#f59e0b','#3b82f6'] }]
+      },
+      options: { responsive:true, maintainAspectRatio:false }
+    });
+    const costSlider = document.getElementById('costSlider');
+    const costLabel = document.getElementById('scenarioCostLabel');
+    const marginImpact = document.getElementById('scenarioMarginImpact');
+    costSlider.addEventListener('input', (e) => {
+      const val = e.target.value;
+      costLabel.textContent = val+'%';
+      marginImpact.textContent = '-'+(val*0.42).toFixed(1)+'pp';
+    });
+
+    // RISK
+    new Chart(document.getElementById('countryRiskChart'), {
+      type: 'bar', data: { labels:['SE Asia','China','India','USA','Germany'], datasets:[{ data:[37,28,15,12,9], backgroundColor:'#ef4444' }] },
+      options: { responsive:true, maintainAspectRatio:false }
+    });
+
+    // SAVINGS
+    new Chart(document.getElementById('savingsFunnelChart'), {
+      type: 'bar', data: { labels:['Identified','Qualified','Negotiation','Realized'], datasets:[{ data:[22,15,8.7,14.3], backgroundColor:['#64748b','#3b82f6','#f59e0b','#14b8a6'] }] },
+      options: { responsive:true, maintainAspectRatio:false }
+    });
+    new Chart(document.getElementById('opportunityPipelineChart'), {
+      type: 'line', data: { labels:['Q3','Q4','Q1','Q2'], datasets:[{ data:[3.2,5.1,6.8,8.7], borderColor:'#8b5cf6' }] },
+      options: { responsive:true, maintainAspectRatio:false }
+    });
+
+    // DEMAND & INVENTORY
+    new Chart(document.getElementById('forecastAccuracyChart'), {
+      type: 'line', data: {
+        labels: months,
+        datasets: [
+          { label:'B2B', data:[90,91,89,92,91,93,92,90,93,94,92,93], borderColor:'#3b82f6' },
+          { label:'DTC', data:[80,78,75,73,70,68,72,71,69,67,66,68], borderColor:'#ef4444' }
+        ]
+      },
+      options: { plugins:{title:{display:true,text:'Forecast Accuracy %'}}, responsive:true, maintainAspectRatio:false }
+    });
+    new Chart(document.getElementById('inventoryHealthChart'), {
+      type: 'scatter', data: {
+        datasets: [
+          { label:'Healthy', data:[{x:8.5,y:96}], backgroundColor:'#22c55e', pointRadius:8 },
+          { label:'Excess', data:[{x:3.2,y:98},{x:4.1,y:97}], backgroundColor:'#f59e0b', pointRadius:8 },
+          { label:'Stockout Risk', data:[{x:12.1,y:92},{x:14.3,y:90}], backgroundColor:'#ef4444', pointRadius:8 }
+        ]
+      },
+      options: { scales: { x:{title:{text:'Inventory Turns'}}, y:{title:{text:'Fill Rate %'}} }, responsive:true, maintainAspectRatio:false }
+    });
+
+    // GOVERNANCE
+    new Chart(document.getElementById('approvalChart'), {
+      type: 'line', data: { labels:['Week1','Week2','Week3','Week4'], datasets:[{ label:'Avg Approval h', data:[4.5,4.1,3.9,4.2], borderColor:'#3b82f6' }] },
+      options: { responsive:true, maintainAspectRatio:false }
+    });
+  })();
+</script>
+</body>
+</html>
