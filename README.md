@@ -2,6 +2,8 @@
 
 Executive Procurement & Vendor Intelligence Platform
 
+🚀 **Live demo:** https://joseantonioescobar.github.io/procure360-vendor-intelligence/
+
 ## Overview
 
 PROCURE360 is an executive decision-support platform designed to provide visibility into procurement operations, supplier performance, pricing analytics, contract management, and cost optimization initiatives.
