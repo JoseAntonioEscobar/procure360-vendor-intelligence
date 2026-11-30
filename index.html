@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PROCURE360 | Jose Antonio Escobar – Operations, Supply Chain & Analytics Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,11 +23,17 @@
       --transition: all 0.2s ease;
       --font-family:'Inter', system-ui, -apple-system, sans-serif;
     }
+    html { scrollbar-color:#2d3344 #0b0d12; }
     body {
       font-family:var(--font-family); background:var(--bg-body);
-      color:var(--text-primary); display:flex; height:100vh; overflow:hidden;
+      color:var(--text-primary); display:flex; height:100vh; height:100dvh; overflow:hidden;
       line-height:1.4; -webkit-font-smoothing:antialiased;
     }
+    :focus-visible { outline:2px solid var(--accent-blue); outline-offset:2px; }
+    ::-webkit-scrollbar { width:10px; height:10px; }
+    ::-webkit-scrollbar-track { background:var(--bg-body); }
+    ::-webkit-scrollbar-thumb { background:var(--border-light); border-radius:6px; border:2px solid var(--bg-body); }
+    ::-webkit-scrollbar-thumb:hover { background:#3a4152; }
     .sidebar {
       width:260px; background:var(--bg-sidebar); border-right:1px solid var(--border);
       display:flex; flex-direction:column; padding:1.5rem 0; flex-shrink:0;
@@ -37,78 +43,79 @@
     .logo-icon { width:28px; height:28px; background:linear-gradient(135deg,#3b82f6,#1d4ed8); border-radius:6px; display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:0.9rem; box-shadow:0 4px 8px rgba(59,130,246,0.3); }
     .logo-text { font-weight:700; font-size:1.2rem; letter-spacing:-0.3px; color:var(--text-primary); }
     .nav-menu { flex:1; display:flex; flex-direction:column; gap:0.3rem; padding:0.5rem 0.8rem; }
-    .nav-item { display:flex; align-items:center; gap:0.8rem; padding:0.7rem 1rem; border-radius:var(--radius-sm); color:var(--text-secondary); font-size:0.9rem; font-weight:500; cursor:pointer; transition:var(--transition); border:1px solid transparent; }
+    .nav-item { display:flex; align-items:center; gap:0.8rem; padding:0.7rem 1rem; border-radius:var(--radius-sm); color:var(--text-secondary); font-size:0.9rem; font-weight:500; cursor:pointer; transition:var(--transition); border:1px solid transparent; touch-action:manipulation; }
     .nav-item i { font-style:normal; font-size:1.1rem; opacity:0.8; }
     .nav-item:hover { background:rgba(255,255,255,0.03); color:var(--text-primary); border-color:var(--border-light); }
     .nav-item.active { background:rgba(59,130,246,0.12); color:white; border-color:rgba(59,130,246,0.4); font-weight:600; }
     .nav-item.active i { opacity:1; }
     .user-section { margin-top:auto; padding:1.2rem 1.5rem; border-top:1px solid var(--border); display:flex; align-items:center; gap:0.8rem; }
-    .user-avatar { width:36px; height:36px; background:#1e293b; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:0.9rem; color:white; border:2px solid #334155; }
+    .user-avatar { width:36px; height:36px; background:#1e293b; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:0.9rem; color:white; border:2px solid #334155; flex-shrink:0; }
     .user-info { font-size:0.85rem; }
     .user-name { font-weight:600; color:var(--text-primary); }
     .user-role { color:var(--text-muted); font-size:0.75rem; }
-    .main-panel {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      min-height: 0; /* CRITICAL: Allows vertical constraint for scrolling */
-    }
+    .main-panel { flex:1; display:flex; flex-direction:column; overflow:hidden; min-height:0; min-width:0; }
     .top-header { padding:0.8rem 1.8rem; border-bottom:1px solid var(--border); background:var(--bg-body); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; flex-shrink:0; }
     .greeting { font-weight:600; font-size:0.95rem; color:var(--text-primary); }
     .greeting span { color:var(--accent-blue); }
-    .header-actions { display:flex; align-items:center; gap:1.5rem; }
-    .date-badge { background:var(--bg-card); padding:0.4rem 1rem; border-radius:20px; font-size:0.8rem; color:var(--text-secondary); border:1px solid var(--border); }
+    .header-actions { display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; }
+    .date-badge { background:var(--bg-card); padding:0.4rem 1rem; border-radius:20px; font-size:0.8rem; color:var(--text-secondary); border:1px solid var(--border); white-space:nowrap; }
+    .header-context { color:var(--text-secondary); font-size:0.85rem; }
+    .demo-disclaimer {
+      margin:0.8rem 1.8rem 0; padding:0.5rem 1rem;
+      background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm);
+      font-size:0.72rem; color:var(--text-secondary); letter-spacing:0.2px; line-height:1.5;
+      display:flex; align-items:flex-start; gap:0.5rem; flex-shrink:0; overflow-wrap:break-word;
+    }
+    .demo-disclaimer i { font-style:normal; color:var(--accent-blue); flex-shrink:0; }
     .alert-banner {
-      margin:0.8rem 1.8rem;
-      padding:0.7rem 1.2rem;
-      background:rgba(239,68,68,0.08);
-      border:1px solid rgba(239,68,68,0.25);
-      border-radius:var(--radius-sm);
-      display:flex;
-      align-items:flex-start;
-      gap:0.6rem;
-      font-size:0.82rem;
-      font-weight:500;
-      color:#fecaca;
-      backdrop-filter:blur(4px);
-      line-height:1.55;
-      flex-shrink:0;
+      margin:0.8rem 1.8rem; padding:0.7rem 1.2rem;
+      background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.25); border-radius:var(--radius-sm);
+      display:flex; align-items:flex-start; gap:0.6rem;
+      font-size:0.82rem; font-weight:500; color:#fecaca; line-height:1.55;
+      flex-shrink:0; overflow-wrap:break-word;
     }
-    .alert-banner i { font-style:normal; font-size:1.2rem; flex-shrink:0; margin-top:1px; }
+    .alert-banner > i { font-style:normal; font-size:1.2rem; flex-shrink:0; margin-top:1px; }
     .alert-priority { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:#f87171; margin-right:0.3rem; }
-    .page-container {
-      flex: 1;
-      overflow-y: auto;
-      padding: 0 1.8rem 1.5rem;
-      min-height: 0; /* CRITICAL: flex child must have min-height to enable scroll */
-      scrollbar-width: thin;
-      scrollbar-color: #2d3344 #0b0d12;
-    }
-    .page { display: none; }
-    .page.active { display: block; }
+    #alertText { flex:1; min-width:0; }
+    .alert-actions { display:flex; align-items:center; gap:0.3rem; flex-shrink:0; }
+    .alert-btn { width:32px; height:32px; min-height:32px; display:flex; align-items:center; justify-content:center; background:transparent; border:1px solid rgba(239,68,68,0.3); border-radius:6px; color:#fecaca; font-size:1rem; line-height:1; padding:0; cursor:pointer; touch-action:manipulation; }
+    .alert-btn:hover { background:rgba(239,68,68,0.15); }
+    .alert-banner.collapsed { padding:0.35rem 0.8rem; align-items:center; cursor:pointer; }
+    .alert-banner.collapsed #alertText { display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; font-size:0.75rem; }
+    .alert-banner.collapsed .alert-btn { width:28px; height:28px; min-height:28px; font-size:0.85rem; }
+    .alert-banner.dismissed { display:none; }
+    .page-container { flex:1; overflow-y:auto; padding:0 1.8rem 1.5rem; min-height:0; scrollbar-width:thin; scrollbar-color:#2d3344 #0b0d12; -webkit-overflow-scrolling:touch; }
+    .page { display:none; }
+    .page.active { display:block; }
     .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.5rem; }
-    .kpi-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem; transition:var(--transition); box-shadow:var(--shadow-sm); }
+    .kpi-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem; transition:var(--transition); box-shadow:var(--shadow-sm); min-width:0; }
     .kpi-card:hover { border-color:var(--border-light); background:var(--bg-card-hover); box-shadow:var(--shadow-card); }
-    .kpi-label { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted); margin-bottom:0.5rem; font-weight:600; }
-    .kpi-value { font-size:1.8rem; font-weight:700; color:var(--text-primary); line-height:1.2; }
-    .kpi-change { font-size:0.8rem; margin-top:0.3rem; font-weight:500; }
+    .kpi-label { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted); margin-bottom:0.5rem; font-weight:600; overflow-wrap:break-word; }
+    .kpi-value { font-size:1.8rem; font-weight:700; color:var(--text-primary); line-height:1.2; overflow-wrap:break-word; }
+    .kpi-change { font-size:0.8rem; margin-top:0.3rem; font-weight:500; overflow-wrap:break-word; }
     .positive { color:var(--accent-green); } .negative { color:var(--accent-red); } .neutral { color:var(--text-muted); }
     .grid-2col { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-bottom:1.5rem; }
     .grid-3col { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
-    .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem; box-shadow:var(--shadow-sm); }
-    .card-header { font-weight:600; font-size:0.95rem; margin-bottom:1rem; color:var(--text-primary); display:flex; align-items:center; justify-content:space-between; }
+    .grid-2col > *, .grid-3col > * { min-width:0; }
+    .card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem; box-shadow:var(--shadow-sm); min-width:0; }
+    .card-header { font-weight:600; font-size:0.95rem; margin-bottom:1rem; color:var(--text-primary); display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; }
     .card-subtitle { font-size:0.75rem; color:var(--text-muted); font-weight:400; }
-    .insight-box { margin-top:0.8rem; padding:0.8rem; background:rgba(59,130,246,0.05); border-left:3px solid var(--accent-blue); border-radius:6px; font-size:0.78rem; color:var(--text-secondary); line-height:1.6; }
+    .insight-box { margin-top:0.8rem; padding:0.8rem; background:rgba(59,130,246,0.05); border-left:3px solid var(--accent-blue); border-radius:6px; font-size:0.78rem; color:var(--text-secondary); line-height:1.6; overflow-wrap:break-word; }
     .insight-box .insight-label { font-weight:700; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.4px; color:var(--accent-blue); margin-bottom:0.3rem; display:block; }
     .insight-box.warn { background:rgba(239,68,68,0.05); border-left-color:var(--accent-red); }
     .insight-box.warn .insight-label { color:var(--accent-red); }
     .insight-box.success { background:rgba(34,197,94,0.05); border-left-color:var(--accent-green); }
     .insight-box.success .insight-label { color:var(--accent-green); }
+    .table-scroll { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin; scrollbar-color:#2d3344 #151a25; }
     table { width:100%; border-collapse:collapse; font-size:0.8rem; }
     th { text-align:left; padding:0.6rem 0.4rem; border-bottom:1px solid var(--border); color:var(--text-muted); font-weight:600; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.4px; }
     td { padding:0.55rem 0.4rem; border-bottom:1px solid rgba(255,255,255,0.04); color:var(--text-secondary); }
-    .badge { display:inline-block; padding:0.2rem 0.6rem; border-radius:12px; font-weight:600; font-size:0.7rem; text-transform:uppercase; }
+    #supplierTable { min-width:760px; }
+    #supplierTable th, #supplierTable td { white-space:nowrap; }
+    #riskHeatmapContainer, #dependencyMatrix { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    #riskHeatmapContainer table { min-width:520px; }
+    #dependencyMatrix table { min-width:560px; }
+    .badge { display:inline-block; padding:0.2rem 0.6rem; border-radius:12px; font-weight:600; font-size:0.7rem; text-transform:uppercase; white-space:nowrap; }
     .badge-gold { background:rgba(251,191,36,0.15); color:#fcd34d; border:1px solid rgba(251,191,36,0.3); }
     .badge-silver { background:rgba(148,163,184,0.15); color:#cbd5e1; border:1px solid rgba(148,163,184,0.3); }
     .badge-bronze { background:rgba(205,127,50,0.15); color:#e4a16f; border:1px solid rgba(205,127,50,0.3); }
@@ -119,19 +126,71 @@
     .chart-container-sm { height:200px; }
     .flex-between { display:flex; justify-content:space-between; align-items:center; }
     .treemap { display:flex; flex-wrap:wrap; width:100%; height:240px; border-radius:8px; overflow:hidden; }
-    .tree-block { display:flex; align-items:center; justify-content:center; font-weight:600; font-size:0.7rem; color:white; border:1px solid rgba(0,0,0,0.3); transition:0.2s; }
-    .scenario-slider { width:100%; margin:0.8rem 0; }
-    button { background:var(--accent-blue); color:white; border:none; padding:0.5rem 1rem; border-radius:6px; font-weight:500; cursor:pointer; transition:0.2s; }
+    .tree-block { display:flex; align-items:center; justify-content:center; font-weight:600; font-size:0.7rem; color:white; border:1px solid rgba(0,0,0,0.3); transition:0.2s; min-width:72px; padding:0.2rem; text-align:center; line-height:1.25; overflow:hidden; }
+    .scenario-slider { width:100%; margin:0.8rem 0; min-height:44px; accent-color:var(--accent-blue); background:transparent; cursor:pointer; touch-action:pan-y; -webkit-appearance:none; appearance:none; }
+    .scenario-slider::-webkit-slider-runnable-track { height:6px; border-radius:3px; background:var(--border-light); }
+    .scenario-slider::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:24px; height:24px; border-radius:50%; background:var(--accent-blue); border:2px solid #0b0d12; margin-top:-9px; box-shadow:0 2px 6px rgba(0,0,0,0.5); }
+    .scenario-slider::-moz-range-track { height:6px; border-radius:3px; background:var(--border-light); }
+    .scenario-slider::-moz-range-thumb { width:22px; height:22px; border-radius:50%; background:var(--accent-blue); border:2px solid #0b0d12; box-shadow:0 2px 6px rgba(0,0,0,0.5); }
+    .scenario-readout { font-size:0.85rem; color:var(--text-secondary); overflow-wrap:break-word; }
+    button { background:var(--accent-blue); color:white; border:none; padding:0.5rem 1rem; border-radius:6px; font-weight:500; cursor:pointer; transition:0.2s; min-height:44px; touch-action:manipulation; }
     button:hover { background:#2563eb; }
+    .mobile-header { display:none; align-items:center; justify-content:space-between; gap:0.8rem; padding:0.6rem 1rem; background:var(--bg-sidebar); border-bottom:1px solid var(--border); flex-shrink:0; }
+    .mobile-header .logo { padding:0; border-bottom:none; margin-bottom:0; }
+    .icon-btn { width:44px; height:44px; min-height:44px; display:flex; align-items:center; justify-content:center; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text-primary); font-size:1.25rem; padding:0; flex-shrink:0; }
+    .icon-btn:hover { background:var(--bg-card-hover); }
+    .drawer-overlay { position:fixed; inset:0; background:rgba(4,6,10,0.6); opacity:0; visibility:hidden; transition:opacity 0.25s ease, visibility 0.25s; z-index:90; touch-action:none; }
+    .mobile-drawer { position:fixed; top:0; left:0; height:100vh; height:100dvh; width:min(320px,86vw); background:var(--bg-sidebar); border-right:1px solid var(--border); box-shadow:var(--shadow-card); display:flex; flex-direction:column; padding:1.2rem 0; transform:translateX(-105%); visibility:hidden; transition:transform 0.25s ease, visibility 0.25s; z-index:100; overscroll-behavior:contain; }
+    .mobile-drawer .drawer-top { display:flex; align-items:center; justify-content:space-between; padding:0 1rem 1rem 1.5rem; border-bottom:1px solid var(--border); margin-bottom:0.8rem; }
+    .mobile-drawer .drawer-top .logo { padding:0; border-bottom:none; margin-bottom:0; }
+    .mobile-drawer .nav-menu { overflow-y:auto; -webkit-overflow-scrolling:touch; }
+    .mobile-drawer .nav-item { min-height:44px; font-size:0.95rem; }
+    body.drawer-open .drawer-overlay { opacity:1; visibility:visible; }
+    body.drawer-open .mobile-drawer { transform:translateX(0); visibility:visible; }
+    body.drawer-open .page-container { overflow:hidden; }
+    @media (prefers-reduced-motion: reduce) { .mobile-drawer, .drawer-overlay { transition:none; } }
     @media (max-width:1200px) { .kpi-grid { grid-template-columns:repeat(2,1fr); } .grid-2col,.grid-3col { grid-template-columns:1fr; } }
+    @media (max-width:1024px) {
+      .sidebar { display:none; }
+      .mobile-header { display:flex; }
+      .top-header { padding:0.7rem 1rem; gap:0.6rem; }
+      .header-actions { gap:0.8rem; }
+      .demo-disclaimer { margin:0.6rem 1rem 0; }
+      .alert-banner { margin:0.6rem 1rem; }
+      .page-container { padding:0 1rem 1.2rem; }
+    }
+    @media (max-width:640px) {
+      .kpi-grid { gap:0.7rem; margin-bottom:1rem; }
+      .kpi-card { padding:0.9rem; }
+      .kpi-value { font-size:1.35rem; }
+      .kpi-label { font-size:0.68rem; }
+      .kpi-change { font-size:0.72rem; }
+      .grid-2col, .grid-3col { gap:0.9rem; margin-bottom:1rem; }
+      .card { padding:1rem; }
+      .card-header { font-size:0.9rem; }
+      .chart-container { height:220px; }
+      .chart-container-sm { height:180px; }
+      .treemap { height:220px; }
+      .tree-block { font-size:0.62rem; min-width:64px; }
+      .insight-box { font-size:0.75rem; }
+      .greeting { font-size:0.88rem; }
+      .header-context { font-size:0.75rem; }
+      .date-badge { font-size:0.72rem; padding:0.35rem 0.8rem; }
+      .alert-banner { font-size:0.78rem; padding:0.6rem 0.9rem; }
+      .alert-banner:not(.collapsed) .alert-btn { width:36px; height:36px; min-height:36px; }
+      .demo-disclaimer { font-size:0.68rem; }
+    }
+    @media (max-width:380px) {
+      .kpi-value { font-size:1.2rem; }
+      .kpi-card { padding:0.8rem; }
+      .page-container { padding:0 0.75rem 1rem; }
+      .demo-disclaimer, .alert-banner { margin-left:0.75rem; margin-right:0.75rem; }
+    }
   </style>
 </head>
 <body>
 <div class="sidebar">
-  <div class="logo">
-    <div class="logo-icon">P3</div>
-    <div class="logo-text">PROCURE360</div>
-  </div>
+  <div class="logo"><div class="logo-icon">P3</div><div class="logo-text">PROCURE360</div></div>
   <div class="nav-menu" id="navMenu">
     <div class="nav-item active" data-page="command"><i>⌘</i> Command Center</div>
     <div class="nav-item" data-page="analytics"><i>📊</i> Analytics</div>
@@ -145,28 +204,33 @@
   </div>
   <div class="user-section">
     <div class="user-avatar">JE</div>
-    <div class="user-info">
-      <div class="user-name">Jose Antonio Escobar</div>
-      <div class="user-role">Operations, Supply Chain & Analytics</div>
-    </div>
+    <div class="user-info"><div class="user-name">Jose Antonio Escobar</div><div class="user-role">Operations, Supply Chain & Analytics</div></div>
   </div>
 </div>
 
 <div class="main-panel">
+  <div class="mobile-header">
+    <div class="logo"><div class="logo-icon">P3</div><div class="logo-text">PROCURE360</div></div>
+    <button class="icon-btn" id="hamburgerBtn" type="button" aria-label="Open navigation menu" aria-controls="mobileDrawer" aria-expanded="false">☰</button>
+  </div>
   <div class="top-header">
     <div class="greeting">Good morning, <span>Jose Antonio</span></div>
     <div class="header-actions">
-      <div class="date-badge">📅 June 15, 2026</div>
-      <div style="color:var(--text-secondary);">Operations & Supply Chain Portfolio</div>
+      <div class="date-badge" id="currentDate">📅</div>
+      <div class="header-context">Operations & Supply Chain Portfolio</div>
     </div>
   </div>
+  <div class="demo-disclaimer" id="demoDisclaimer"><i>ⓘ</i><span>INTERACTIVE PORTFOLIO DEMO — All company names, supplier profiles, financial figures and operational metrics are fictional and provided for demonstration purposes only.</span></div>
   <div class="alert-banner" id="alertBanner">
     <i>⚠️</i>
     <span id="alertText"><span class="alert-priority">Priority:</span> Strategic steel supplier in Southeast Asia reporting 14-day lead time extension — estimated inventory exposure of $2.3M on cold-rolled coil. <strong>Action required:</strong> accelerate buffer stock PO for 3 critical SKUs by June 18. Separately, 2 logistics contracts ($4.1M combined) expire within 30 days — negotiation team to begin re-pricing by end of this week to avoid unplanned spot-market exposure in Q3.</span>
+    <div class="alert-actions">
+      <button class="alert-btn" id="alertToggleBtn" type="button" title="Minimize alert" aria-label="Minimize alert" aria-expanded="true">–</button>
+      <button class="alert-btn" id="alertDismissBtn" type="button" title="Dismiss alert" aria-label="Dismiss alert">✕</button>
+    </div>
   </div>
 
   <div class="page-container" id="pageContainer">
-    <!-- COMMAND CENTER -->
     <div class="page active" id="page-command">
       <div class="kpi-grid">
         <div class="kpi-card"><div class="kpi-label">Total Annual Spend</div><div class="kpi-value">$487.2M</div><div class="kpi-change neutral">vs $462M budget (+5.5% over)</div></div>
@@ -188,7 +252,6 @@
       </div>
     </div>
 
-    <!-- PROCUREMENT ANALYTICS -->
     <div class="page" id="page-analytics">
       <div class="kpi-grid">
         <div class="kpi-card"><div class="kpi-label">Top Supplier Spend</div><div class="kpi-value">$68.4M</div><div class="kpi-change neutral">Strategic Steel Supplier (single source for cold-rolled)</div></div>
@@ -202,14 +265,15 @@
       </div>
     </div>
 
-    <!-- SUPPLIER PERFORMANCE -->
     <div class="page" id="page-suppliers">
       <div class="card" style="margin-bottom:1.5rem;">
         <div class="card-header">Supplier Scorecard (Top Performers)<span class="card-subtitle">Procurement Health Index</span></div>
+        <div class="table-scroll">
         <table id="supplierTable">
           <thead><tr><th>Supplier</th><th>On-Time Delivery</th><th>Quality Score</th><th>Cost Compet.</th><th>Invoice Acc.</th><th>Responsive.</th><th>Compliance</th><th>Index</th><th>Tier</th></tr></thead>
           <tbody></tbody>
-         </table>
+        </table>
+        </div>
         <div class="insight-box"><span class="insight-label">What happened</span>Supplier A (Electronics) and Supplier C (Specialty Metals) maintain Gold-tier status with index scores above 94. Supplier G (Regional Maintenance Vendor) and Supplier E (SE Asia Steel Partner) are classified Bronze — Supplier E dropped from Silver due to a 14-point decline in on-time delivery over 2 quarters.<br><br><span class="insight-label">Why</span>Supplier E's delivery decline correlates with port congestion at origin and a reported labor dispute at their primary manufacturing facility. Supplier G's cost competitiveness score declined as they have not been re-bid in 18 months.<br><br><span class="insight-label">Recommended action</span>(1) Initiate a formal supplier development plan for Supplier E with weekly delivery tracking and a 60-day performance improvement window. If no improvement, activate dual-source qualification with a secondary SE Asia steel supplier. (2) Issue an RFP for regional maintenance services to establish competitive market pricing and bring Supplier G's cost index back above 85.</div></div>
       <div class="grid-2col">
         <div class="card"><div class="card-header">Vendor Risk Matrix</div><div class="chart-container"><canvas id="riskMatrixChart"></canvas></div></div>
@@ -217,7 +281,6 @@
       </div>
     </div>
 
-    <!-- CONTRACT INTELLIGENCE -->
     <div class="page" id="page-contracts">
       <div class="kpi-grid">
         <div class="kpi-card"><div class="kpi-label">Expiring &lt;90 Days</div><div class="kpi-value">7</div><div class="kpi-change negative">$12.3M spend at risk of spot-market repricing</div></div>
@@ -231,7 +294,6 @@
       </div>
     </div>
 
-    <!-- PRICING & MARGIN -->
     <div class="page" id="page-pricing">
       <div class="kpi-grid">
         <div class="kpi-card"><div class="kpi-label">Gross Margin</div><div class="kpi-value">34.2%</div><div class="kpi-change positive">+0.8pp QoQ — best quarterly margin in 18 months</div></div>
@@ -247,14 +309,13 @@
         </div>
         <div class="card">
           <div class="card-header">Supplier Cost Pass-Through Scenario</div>
-          <input type="range" id="costSlider" min="0" max="10" value="5" step="0.5" class="scenario-slider">
-          <div>If supplier cost increases <strong id="scenarioCostLabel">5%</strong> → Margin impact: <strong id="scenarioMarginImpact" style="color:#ef4444;">-2.1pp</strong></div>
+          <input type="range" id="costSlider" min="0" max="10" value="5" step="0.5" class="scenario-slider" aria-label="Supplier cost increase scenario percentage">
+          <div class="scenario-readout">If supplier cost increases <strong id="scenarioCostLabel">5%</strong> → Margin impact: <strong id="scenarioMarginImpact" style="color:#ef4444;">-2.1pp</strong></div>
           <div class="insight-box" style="margin-top:0.5rem;"><span class="insight-label">Scenario interpretation</span>At a 5% supplier cost increase across all categories, EBITDA declines approximately $4.8M annually. The highest-sensitivity categories are Raw Materials (38% of spend, 0.42pp margin impact per 1% cost increase) and Logistics (18% of spend, 0.18pp margin impact per 1% increase). The sensitivity is asymmetric: a 5% cost increase reduces margin by 2.1pp, but a 5% cost decrease only recovers 1.8pp due to pass-through timing lag.<br><br><span class="insight-label">Recommended hedge</span>Accelerate fixed-price contracts for steel and logistics (covering ~60% of exposure). Implement quarterly cost-review triggers that escalate to VP Operations when category-level inflation exceeds 3% on a trailing 90-day basis.</div>
         </div>
       </div>
     </div>
 
-    <!-- RISK & RESILIENCE -->
     <div class="page" id="page-risk">
       <div class="kpi-grid">
         <div class="kpi-card"><div class="kpi-label">Single-Source Exposure</div><div class="kpi-value">$94M</div><div class="kpi-change negative">19% of total spend — 3 critical material categories</div></div>
@@ -266,6 +327,7 @@
         <div class="card"><div class="card-header">Country Exposure Map (Risk Score)</div><div class="chart-container"><canvas id="countryRiskChart"></canvas></div></div>
         <div class="card">
           <div class="card-header">Supplier Financial Health Details</div>
+          <div class="table-scroll">
           <table>
             <thead><tr><th>Supplier</th><th>D&B Score</th><th>Status</th></tr></thead>
             <tbody>
@@ -273,12 +335,12 @@
               <tr><td>Regional Chemical Supplier</td><td>52</td><td><span class="badge badge-risk-medium">Caution</span></td></tr>
             </tbody>
           </table>
+          </div>
           <div class="insight-box warn"><span class="insight-label">What happened</span>The SE Asia Steel Partner's D&B score declined from 58 to 48 over the past 2 quarters, driven by a deteriorating liquidity ratio and increasing accounts receivable aging. The Regional Chemical Supplier sits at 52 — still above the 50-risk threshold but trending downward.<br><br><span class="insight-label">Why</span>The SE Asia partner's financial stress is linked to customer concentration risk (our account represents approximately 30% of their revenue) and deferred capital investment. The chemical supplier's decline reflects a broader sector downturn.<br><br><span class="insight-label">Recommended action</span>Dual-source qualification is underway for the steel category — current timeline is 12 weeks to approved alternate. In the interim: (1) reduce payment terms from Net 60 to Net 45 to support the supplier's cash flow without increasing our risk; (2) request quarterly financial statements and D&B monitoring alerts; (3) for the chemical supplier, issue a formal RFQ to establish 2 backup sources within 8 weeks.</div>
         </div>
       </div>
     </div>
 
-    <!-- SAVINGS ENGINE -->
     <div class="page" id="page-savings">
       <div class="kpi-grid">
         <div class="kpi-card"><div class="kpi-label">Realized Savings</div><div class="kpi-value">$14.3M</div><div class="kpi-change positive">YTD, 112% of annual plan — on track for $27M+ by year-end</div></div>
@@ -292,7 +354,6 @@
       </div>
     </div>
 
-    <!-- DEMAND & INVENTORY -->
     <div class="page" id="page-demand">
       <div class="kpi-grid">
         <div class="kpi-card"><div class="kpi-label">Forecast Accuracy</div><div class="kpi-value">82%</div><div class="kpi-change negative">DTC channel accuracy at 68% — dragging portfolio average</div></div>
@@ -310,7 +371,6 @@
       </div>
     </div>
 
-    <!-- GOVERNANCE & SOP -->
     <div class="page" id="page-governance">
       <div class="kpi-grid">
         <div class="kpi-card"><div class="kpi-label">PO Compliance</div><div class="kpi-value">98.5%</div><div class="kpi-change positive">+0.3pp — non-compliant POs reduced from 2.1% to 1.5%</div></div>
@@ -323,185 +383,330 @@
   </div>
 </div>
 
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true" aria-label="Mobile navigation">
+  <div class="drawer-top">
+    <div class="logo"><div class="logo-icon">P3</div><div class="logo-text">PROCURE360</div></div>
+    <button class="icon-btn" id="drawerCloseBtn" type="button" aria-label="Close navigation menu">✕</button>
+  </div>
+  <div class="nav-menu">
+    <div class="nav-item active" data-page="command"><i>⌘</i> Command Center</div>
+    <div class="nav-item" data-page="analytics"><i>📊</i> Analytics</div>
+    <div class="nav-item" data-page="suppliers"><i>🏭</i> Supplier Performance</div>
+    <div class="nav-item" data-page="contracts"><i>📄</i> Contract Intelligence</div>
+    <div class="nav-item" data-page="pricing"><i>💰</i> Pricing & Margin</div>
+    <div class="nav-item" data-page="risk"><i>⚠️</i> Risk & Resilience</div>
+    <div class="nav-item" data-page="savings"><i>📈</i> Savings Engine</div>
+    <div class="nav-item" data-page="demand"><i>📦</i> Demand & Inventory</div>
+    <div class="nav-item" data-page="governance"><i>⚖️</i> Governance & SOP</div>
+  </div>
+  <div class="user-section">
+    <div class="user-avatar">JE</div>
+    <div class="user-info"><div class="user-name">Jose Antonio Escobar</div><div class="user-role">Operations, Supply Chain & Analytics</div></div>
+  </div>
+</aside>
+
 <script>
-  (function() {
-    // Navigation
-    const navItems = document.querySelectorAll('.nav-item');
-    const pages = document.querySelectorAll('.page');
-    function switchPage(pageId) {
-      pages.forEach(p => p.classList.remove('active'));
-      document.getElementById(`page-${pageId}`).classList.add('active');
-      navItems.forEach(n => n.classList.remove('active'));
-      document.querySelector(`.nav-item[data-page="${pageId}"]`).classList.add('active');
-      document.getElementById('pageContainer').scrollTop = 0;
-    }
-    navItems.forEach(item => {
-      item.addEventListener('click', (e) => {
-        const page = e.currentTarget.dataset.page;
-        switchPage(page);
+/* ============ SCRIPT 1 / SHELL — no Chart.js dependency ============ */
+(function() {
+  'use strict';
+  window.P360_CHARTS = [];
+
+  window.P360_DATA = {
+    months: ['Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'],
+    spendData: [41.2,42.5,39.8,43.1,40.5,44.0,42.8,41.5,43.9,42.0,44.5,45.3],
+    savingsData: [1.1,1.3,1.0,1.4,1.2,1.5,1.3,1.2,1.4,1.3,1.6,1.4],
+    categories: ['Raw Materials','Logistics','MRO','IT & Software','Professional Services','Facilities'],
+    catSpend: [185.1,87.7,63.3,48.7,53.2,49.2]
+  };
+
+  /* ---- Mobile drawer ---- */
+  var drawer = document.getElementById('mobileDrawer');
+  var overlay = document.getElementById('drawerOverlay');
+  var hamburger = document.getElementById('hamburgerBtn');
+  var drawerCloseBtn = document.getElementById('drawerCloseBtn');
+  var lastFocused = null;
+  function openDrawer() {
+    lastFocused = document.activeElement;
+    drawer.classList.add('open');
+    document.body.classList.add('drawer-open');
+    drawer.setAttribute('aria-hidden','false');
+    hamburger.setAttribute('aria-expanded','true');
+    drawerCloseBtn.focus();
+  }
+  function closeDrawer() {
+    if (!drawer.classList.contains('open')) return;
+    drawer.classList.remove('open');
+    document.body.classList.remove('drawer-open');
+    drawer.setAttribute('aria-hidden','true');
+    hamburger.setAttribute('aria-expanded','false');
+    if (lastFocused && typeof lastFocused.focus === 'function' && lastFocused.offsetParent !== null) lastFocused.focus();
+  }
+  hamburger.addEventListener('click', openDrawer);
+  drawerCloseBtn.addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeDrawer(); });
+
+  /* ---- Navigation (sidebar + drawer synced) ---- */
+  var navItems = document.querySelectorAll('.nav-item');
+  var pages = document.querySelectorAll('.page');
+  function switchPage(pageId) {
+    pages.forEach(function(p){ p.classList.remove('active'); });
+    var target = document.getElementById('page-' + pageId);
+    if (target) target.classList.add('active');
+    navItems.forEach(function(n){ n.classList.remove('active'); });
+    document.querySelectorAll('.nav-item[data-page="' + pageId + '"]').forEach(function(n){ n.classList.add('active'); });
+    document.getElementById('pageContainer').scrollTop = 0;
+    closeDrawer();
+    requestAnimationFrame(function(){
+      (window.P360_CHARTS || []).forEach(function(ch){
+        if (!ch || !ch.canvas) return;
+        var pg = ch.canvas.closest('.page');
+        if (!pg || pg.classList.contains('active')) ch.resize();
       });
     });
+  }
+  navItems.forEach(function(item){
+    item.addEventListener('click', function(e){ switchPage(e.currentTarget.dataset.page); });
+  });
 
-    // Realistic data
-    const months = ['Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'];
-    const spendData = [41.2,42.5,39.8,43.1,40.5,44.0,42.8,41.5,43.9,42.0,44.5,45.3];
-    const savingsData = [1.1,1.3,1.0,1.4,1.2,1.5,1.3,1.2,1.4,1.3,1.6,1.4];
-    const categories = ['Raw Materials','Logistics','MRO','IT & Software','Professional Services','Facilities'];
-    const catSpend = [185.1,87.7,63.3,48.7,53.2,49.2];
+  /* ---- Dynamic date ---- */
+  document.getElementById('currentDate').textContent = '📅 ' + new Date().toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' });
 
-    const supplierData = [
-      {name:'Strategic Steel Supplier', delivery:96, quality:94, cost:88, invoice:99, resp:92, comp:97, index:94.3, tier:'Gold'},
-      {name:'Global Logistics Partner', delivery:91, quality:89, cost:82, invoice:94, resp:90, comp:88, index:89.0, tier:'Silver'},
-      {name:'Specialty Metals Supplier', delivery:97, quality:96, cost:91, invoice:98, resp:95, comp:99, index:96.0, tier:'Gold'},
-      {name:'Regional Chemical Supplier', delivery:84, quality:88, cost:79, invoice:91, resp:85, comp:82, index:84.8, tier:'Bronze'},
-      {name:'SE Asia Steel Partner', delivery:78, quality:81, cost:74, invoice:85, resp:80, comp:76, index:79.0, tier:'Bronze'},
-      {name:'Facility Maintenance Vendor', delivery:93, quality:92, cost:85, invoice:96, resp:91, comp:94, index:91.8, tier:'Silver'},
-      {name:'Precision Components Co.', delivery:89, quality:90, cost:83, invoice:92, resp:88, comp:90, index:88.7, tier:'Silver'},
-    ];
+  /* ---- Priority alert: minimize / dismiss (persisted per session) ---- */
+  var alertBanner = document.getElementById('alertBanner');
+  var alertToggleBtn = document.getElementById('alertToggleBtn');
+  var alertDismissBtn = document.getElementById('alertDismissBtn');
+  var ALERT_KEY = 'p360-alert-state';
+  function readAlertState(){ try { return JSON.parse(sessionStorage.getItem(ALERT_KEY) || '{}'); } catch(e){ return {}; } }
+  function writeAlertState(s){ try { sessionStorage.setItem(ALERT_KEY, JSON.stringify(s)); } catch(e){} }
+  function setAlertCollapsed(c) {
+    alertBanner.classList.toggle('collapsed', c);
+    alertToggleBtn.textContent = c ? '+' : '–';
+    alertToggleBtn.setAttribute('aria-expanded', String(!c));
+    alertToggleBtn.setAttribute('aria-label', c ? 'Expand alert' : 'Minimize alert');
+    alertToggleBtn.title = c ? 'Expand alert' : 'Minimize alert';
+    var s = readAlertState(); s.collapsed = c; writeAlertState(s);
+  }
+  alertToggleBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    setAlertCollapsed(!alertBanner.classList.contains('collapsed'));
+  });
+  alertDismissBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    alertBanner.classList.add('dismissed');
+    writeAlertState({ dismissed:true });
+  });
+  alertBanner.addEventListener('click', function(){
+    if (alertBanner.classList.contains('collapsed')) setAlertCollapsed(false);
+  });
+  var savedAlert = readAlertState();
+  if (savedAlert.dismissed) {
+    alertBanner.classList.add('dismissed');
+  } else if (savedAlert.collapsed || (window.matchMedia && window.matchMedia('(max-width: 640px)').matches)) {
+    setAlertCollapsed(true);
+  }
 
-    Chart.defaults.color = '#9aa1b0';
-    Chart.defaults.borderColor = '#242a38';
+  /* ---- Pricing scenario slider (works even if charts fail) ---- */
+  var costSlider = document.getElementById('costSlider');
+  var costLabel = document.getElementById('scenarioCostLabel');
+  var marginImpact = document.getElementById('scenarioMarginImpact');
+  function updateScenario() {
+    var val = costSlider.value;
+    costLabel.textContent = val + '%';
+    marginImpact.textContent = '-' + (val * 0.42).toFixed(1) + 'pp';
+  }
+  costSlider.addEventListener('input', updateScenario);
+  updateScenario();
 
-    // COMMAND CENTER
-    new Chart(document.getElementById('spendTrendChart'), {
-      type: 'line', data: { labels:months, datasets:[{ label:'Spend $M', data:spendData, borderColor:'#3b82f6', backgroundColor:'rgba(59,130,246,0.05)', tension:0.3, fill:true }] },
-      options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} }
-    });
-    new Chart(document.getElementById('savingsChart'), {
-      type: 'bar', data: { labels:months, datasets:[{ label:'Savings $M', data:savingsData, backgroundColor:'#14b8a6' }] },
-      options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} }
-    });
-    new Chart(document.getElementById('categoryPieChart'), {
-      type: 'doughnut', data: { labels:categories, datasets:[{ data:catSpend, backgroundColor:['#3b82f6','#f59e0b','#14b8a6','#8b5cf6','#ec4899','#64748b'] }] },
-      options: { responsive:true, maintainAspectRatio:false }
-    });
-    document.getElementById('riskHeatmapContainer').innerHTML = `
-      <table style="font-size:0.7rem;"><tr><th>Category</th><th>Low Risk</th><th>Medium</th><th>High</th></tr>
-      <tr><td>Raw Materials</td><td>2</td><td>4</td><td style="color:#ef4444;font-weight:bold;">3 — Strategic Steel, SE Asia Steel, Regional Chemical</td></tr>
-      <tr><td>Logistics</td><td>5</td><td>2</td><td>1 — Regional Freight Partner</td></tr>
-      </table>`;
+  /* ---- DOM-based visuals (no Chart.js needed) ---- */
+  var supplierData = [
+    {name:'Strategic Steel Supplier', delivery:96, quality:94, cost:88, invoice:99, resp:92, comp:97, index:94.3, tier:'Gold'},
+    {name:'Global Logistics Partner', delivery:91, quality:89, cost:82, invoice:94, resp:90, comp:88, index:89.0, tier:'Silver'},
+    {name:'Specialty Metals Supplier', delivery:97, quality:96, cost:91, invoice:98, resp:95, comp:99, index:96.0, tier:'Gold'},
+    {name:'Regional Chemical Supplier', delivery:84, quality:88, cost:79, invoice:91, resp:85, comp:82, index:84.8, tier:'Bronze'},
+    {name:'SE Asia Steel Partner', delivery:78, quality:81, cost:74, invoice:85, resp:80, comp:76, index:79.0, tier:'Bronze'},
+    {name:'Facility Maintenance Vendor', delivery:93, quality:92, cost:85, invoice:96, resp:91, comp:94, index:91.8, tier:'Silver'},
+    {name:'Precision Components Co.', delivery:89, quality:90, cost:83, invoice:92, resp:88, comp:90, index:88.7, tier:'Silver'}
+  ];
+  var tbody = document.querySelector('#supplierTable tbody');
+  supplierData.forEach(function(s){
+    var tierClass = s.tier==='Gold'?'badge-gold':s.tier==='Silver'?'badge-silver':'badge-bronze';
+    tbody.innerHTML += '<tr><td>'+s.name+'</td><td>'+s.delivery+'%</td><td>'+s.quality+'%</td><td>'+s.cost+'%</td><td>'+s.invoice+'%</td><td>'+s.resp+'%</td><td>'+s.comp+'%</td><td><strong>'+s.index+'</strong></td><td><span class="badge '+tierClass+'">'+s.tier+'</span></td></tr>';
+  });
 
-    // ANALYTICS
-    new Chart(document.getElementById('paretoChart'), {
-      type: 'bar', data: {
-        labels: ['Strategic Steel','Global Logistics','Spec. Metals','Reg. Chemical','SE Asia Steel','Facility Maint.','Precision Comp.'],
-        datasets: [
-          { label:'Spend $M', data:[68.4,52.1,41.3,29.8,22.5,18.7,15.2], backgroundColor:'#3b82f6', yAxisID:'y' },
-          { label:'Cumulative %', data:[68.4,120.5,161.8,191.6,214.1,232.8,248.0].map(v=>v/248*100), type:'line', borderColor:'#f59e0b', yAxisID:'y1', tension:0.2, fill:false }
-        ]
-      },
-      options: { scales: { y:{beginAtZero:true, position:'left'}, y1:{position:'right', grid:{display:false}, min:0, max:100} }, responsive:true, maintainAspectRatio:false }
-    });
-    const treemapDiv = document.getElementById('treemapContainer');
-    const treeData = [
-      {label:'Raw Mat.', value:185, color:'#3b82f6'},{label:'Logistics', value:88, color:'#f59e0b'},
-      {label:'MRO', value:63, color:'#14b8a6'},{label:'IT', value:49, color:'#8b5cf6'},
-      {label:'Prof. Svcs', value:53, color:'#ec4899'},{label:'Facilities', value:49, color:'#64748b'}
-    ];
-    const totalTree = treeData.reduce((s,i)=>s+i.value,0);
-    treemapDiv.innerHTML = treeData.map(d => {
-      const pct = (d.value/totalTree)*100;
-      return `<div class="tree-block" style="width:${pct}%; background:${d.color};">${d.label}<br>$${d.value}M</div>`;
-    }).join('');
+  document.getElementById('riskHeatmapContainer').innerHTML =
+    '<table style="font-size:0.7rem;"><tr><th>Category</th><th>Low Risk</th><th>Medium</th><th>High</th></tr>' +
+    '<tr><td>Raw Materials</td><td>2</td><td>4</td><td style="color:#ef4444;font-weight:bold;">3 — Strategic Steel, SE Asia Steel, Regional Chemical</td></tr>' +
+    '<tr><td>Logistics</td><td>5</td><td>2</td><td>1 — Regional Freight Partner</td></tr></table>';
 
-    // SUPPLIERS
-    const tbody = document.querySelector('#supplierTable tbody');
-    supplierData.forEach(s => {
-      const tierClass = s.tier==='Gold'?'badge-gold':s.tier==='Silver'?'badge-silver':'badge-bronze';
-      tbody.innerHTML += `<tr><td>${s.name}</td><td>${s.delivery}%</td><td>${s.quality}%</td><td>${s.cost}%</td><td>${s.invoice}%</td><td>${s.resp}%</td><td>${s.comp}%</td><td><strong>${s.index}</strong></td><td><span class="badge ${tierClass}">${s.tier}</span></td></tr>`;
-    });
+  document.getElementById('dependencyMatrix').innerHTML =
+    '<table style="width:100%"><thead><tr><th>Material</th><th>Supplier</th><th>Single Source</th><th>Revenue at Risk</th></tr></thead><tbody>' +
+    '<tr><td>Cold-Rolled Steel</td><td>Strategic Steel Supplier</td><td style="color:#ef4444;">Yes</td><td>$28M/qtr</td></tr>' +
+    '<tr><td>Specialty Chemicals</td><td>Regional Chemical Supplier</td><td>No (2 alternates)</td><td>—</td></tr>' +
+    '<tr><td>Precision Fasteners</td><td>Precision Components Co.</td><td style="color:#ef4444;">Yes</td><td>$6M/qtr</td></tr></tbody></table>';
 
-    new Chart(document.getElementById('riskMatrixChart'), {
-      type: 'bubble', data: {
-        datasets: [{
-          label: 'Suppliers', data: [
-            {x:85,y:92,r:15},{x:72,y:78,r:12},
-            {x:90,y:88,r:18},{x:68,y:65,r:10},
-            {x:55,y:50,r:14},{x:80,y:82,r:11}
-          ], backgroundColor: '#3b82f6cc'
-        }]
-      },
-      options: { scales: { x:{title:{text:'Business Impact'}}, y:{title:{text:'Supplier Risk'}} }, responsive:true, maintainAspectRatio:false }
-    });
-    document.getElementById('dependencyMatrix').innerHTML = `
-      <table style="width:100%"><thead><tr><th>Material</th><th>Supplier</th><th>Single Source</th><th>Revenue at Risk</th></tr></thead>
-      <tbody>
-      <tr><td>Cold-Rolled Steel</td><td>Strategic Steel Supplier</td><td style="color:#ef4444;">Yes</td><td>$28M/qtr</td></tr>
-      <tr><td>Specialty Chemicals</td><td>Regional Chemical Supplier</td><td>No (2 alternates)</td><td>—</td></tr>
-      <tr><td>Precision Fasteners</td><td>Precision Components Co.</td><td style="color:#ef4444;">Yes</td><td>$6M/qtr</td></tr>
-      </tbody></table>`;
+  var treeData = [
+    {label:'Raw Mat.', value:185, color:'#3b82f6'},{label:'Logistics', value:88, color:'#f59e0b'},
+    {label:'MRO', value:63, color:'#14b8a6'},{label:'IT', value:49, color:'#8b5cf6'},
+    {label:'Prof. Svcs', value:53, color:'#ec4899'},{label:'Facilities', value:49, color:'#64748b'}
+  ];
+  var totalTree = treeData.reduce(function(s,i){ return s+i.value; },0);
+  document.getElementById('treemapContainer').innerHTML = treeData.map(function(d){
+    var pct = (d.value/totalTree)*100;
+    return '<div class="tree-block" style="width:'+pct+'%; background:'+d.color+';">'+d.label+'<br>$'+d.value+'M</div>';
+  }).join('');
 
-    // CONTRACTS
-    new Chart(document.getElementById('contractPipelineChart'), {
-      type: 'bar', data: { labels:['Expired','30d','60d','90d','120d+'], datasets:[{ data:[2,3,2,5,12], backgroundColor:['#ef4444','#f59e0b','#f59e0b','#3b82f6','#14b8a6'] }] },
-      options: { responsive:true, maintainAspectRatio:false }
-    });
-    new Chart(document.getElementById('savingsRealizationChart'), {
-      type: 'line', data: { labels:months, datasets:[{ data:[0.8,0.9,1.1,1.2,1.0,1.3,1.4,1.2,1.5,1.4,1.6,1.7], borderColor:'#14b8a6' }] },
-      options: { responsive:true, maintainAspectRatio:false }
-    });
+  console.info('[PROCURE360] shell ready: navigation, drawer, alert controls, slider, tables.');
+})();
+</script>
 
-    // PRICING
-    new Chart(document.getElementById('marginBridgeChart'), {
-      type: 'bar', data: {
-        labels: ['Last Year','Volume','Price','Mix','Procurement Savings','Logistics Inflation','Current Margin'],
-        datasets: [{ data:[33.4,0.3,-0.1,0.2,1.2,-0.4,34.2], backgroundColor: ['#64748b','#3b82f6','#ef4444','#3b82f6','#22c55e','#f59e0b','#3b82f6'] }]
-      },
-      options: { responsive:true, maintainAspectRatio:false }
-    });
-    const costSlider = document.getElementById('costSlider');
-    const costLabel = document.getElementById('scenarioCostLabel');
-    const marginImpact = document.getElementById('scenarioMarginImpact');
-    costSlider.addEventListener('input', (e) => {
-      const val = e.target.value;
-      costLabel.textContent = val+'%';
-      marginImpact.textContent = '-'+(val*0.42).toFixed(1)+'pp';
-    });
+<script>
+/* ============ SCRIPT 2 / CHARTS — guarded, degrades gracefully ============ */
+(function() {
+  'use strict';
+  if (typeof window.Chart === 'undefined') {
+    console.warn('[PROCURE360] Chart.js unavailable — charts skipped; shell remains fully functional.');
+    return;
+  }
+  var D = window.P360_DATA;
+  var months = D.months, spendData = D.spendData, savingsData = D.savingsData, categories = D.categories, catSpend = D.catSpend;
+  var charts = window.P360_CHARTS;
+  function makeChart(el, cfg) {
+    if (!el) return null;
+    var c = new Chart(el, cfg);
+    charts.push(c);
+    return c;
+  }
 
-    // RISK
-    new Chart(document.getElementById('countryRiskChart'), {
-      type: 'bar', data: { labels:['SE Asia','China','India','USA','Germany'], datasets:[{ data:[37,28,15,12,9], backgroundColor:'#ef4444' }] },
-      options: { responsive:true, maintainAspectRatio:false }
-    });
+  Chart.defaults.color = '#9aa1b0';
+  Chart.defaults.borderColor = '#242a38';
 
-    // SAVINGS
-    new Chart(document.getElementById('savingsFunnelChart'), {
-      type: 'bar', data: { labels:['Identified','Qualified','Negotiation','Realized'], datasets:[{ data:[22,15,8.7,14.3], backgroundColor:['#64748b','#3b82f6','#f59e0b','#14b8a6'] }] },
-      options: { responsive:true, maintainAspectRatio:false }
-    });
-    new Chart(document.getElementById('opportunityPipelineChart'), {
-      type: 'line', data: { labels:['Q3','Q4','Q1','Q2'], datasets:[{ data:[3.2,5.1,6.8,8.7], borderColor:'#8b5cf6' }] },
-      options: { responsive:true, maintainAspectRatio:false }
-    });
+  makeChart(document.getElementById('spendTrendChart'), {
+    type:'line', data:{ labels:months, datasets:[{ label:'Spend $M', data:spendData, borderColor:'#3b82f6', backgroundColor:'rgba(59,130,246,0.05)', tension:0.3, fill:true }] },
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } } }
+  });
+  makeChart(document.getElementById('savingsChart'), {
+    type:'bar', data:{ labels:months, datasets:[{ label:'Savings $M', data:savingsData, backgroundColor:'#14b8a6' }] },
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } } }
+  });
+  makeChart(document.getElementById('categoryPieChart'), {
+    type:'doughnut', data:{ labels:categories, datasets:[{ data:catSpend, backgroundColor:['#3b82f6','#f59e0b','#14b8a6','#8b5cf6','#ec4899','#64748b'] }] },
+    options:{ responsive:true, maintainAspectRatio:false }
+  });
+  makeChart(document.getElementById('paretoChart'), {
+    type:'bar', data:{
+      labels:['Strategic Steel','Global Logistics','Spec. Metals','Reg. Chemical','SE Asia Steel','Facility Maint.','Precision Comp.'],
+      datasets:[
+        { label:'Spend $M', data:[68.4,52.1,41.3,29.8,22.5,18.7,15.2], backgroundColor:'#3b82f6', yAxisID:'y' },
+        { label:'Cumulative %', data:[68.4,120.5,161.8,191.6,214.1,232.8,248.0].map(function(v){ return v/248*100; }), type:'line', borderColor:'#f59e0b', yAxisID:'y1', tension:0.2, fill:false }
+      ]
+    },
+    options:{ scales:{ y:{ beginAtZero:true, position:'left' }, y1:{ position:'right', grid:{ display:false }, min:0, max:100 } }, responsive:true, maintainAspectRatio:false }
+  });
+  makeChart(document.getElementById('riskMatrixChart'), {
+    type:'bubble', data:{ datasets:[{ label:'Suppliers', data:[{x:85,y:92,r:15},{x:72,y:78,r:12},{x:90,y:88,r:18},{x:68,y:65,r:10},{x:55,y:50,r:14},{x:80,y:82,r:11}], backgroundColor:'#3b82f6cc' }] },
+    options:{ scales:{ x:{ title:{ text:'Business Impact' } }, y:{ title:{ text:'Supplier Risk' } } }, responsive:true, maintainAspectRatio:false }
+  });
+  makeChart(document.getElementById('contractPipelineChart'), {
+    type:'bar', data:{ labels:['Expired','30d','60d','90d','120d+'], datasets:[{ data:[2,3,2,5,12], backgroundColor:['#ef4444','#f59e0b','#f59e0b','#3b82f6','#14b8a6'] }] },
+    options:{ responsive:true, maintainAspectRatio:false }
+  });
+  makeChart(document.getElementById('savingsRealizationChart'), {
+    type:'line', data:{ labels:months, datasets:[{ data:[0.8,0.9,1.1,1.2,1.0,1.3,1.4,1.2,1.5,1.4,1.6,1.7], borderColor:'#14b8a6' }] },
+    options:{ responsive:true, maintainAspectRatio:false }
+  });
+  makeChart(document.getElementById('marginBridgeChart'), {
+    type:'bar', data:{
+      labels:['Last Year','Volume','Price','Mix','Procurement Savings','Logistics Inflation','Current Margin'],
+      datasets:[{ data:[33.4,0.3,-0.1,0.2,1.2,-0.4,34.2], backgroundColor:['#64748b','#3b82f6','#ef4444','#3b82f6','#22c55e','#f59e0b','#3b82f6'] }]
+    },
+    options:{ responsive:true, maintainAspectRatio:false }
+  });
+  makeChart(document.getElementById('countryRiskChart'), {
+    type:'bar', data:{ labels:['SE Asia','China','India','USA','Germany'], datasets:[{ data:[37,28,15,12,9], backgroundColor:'#ef4444' }] },
+    options:{ responsive:true, maintainAspectRatio:false }
+  });
+  makeChart(document.getElementById('savingsFunnelChart'), {
+    type:'bar', data:{ labels:['Identified','Qualified','Negotiation','Realized'], datasets:[{ data:[22,15,8.7,14.3], backgroundColor:['#64748b','#3b82f6','#f59e0b','#14b8a6'] }] },
+    options:{ responsive:true, maintainAspectRatio:false }
+  });
+  makeChart(document.getElementById('opportunityPipelineChart'), {
+    type:'line', data:{ labels:['Q3','Q4','Q1','Q2'], datasets:[{ data:[3.2,5.1,6.8,8.7], borderColor:'#8b5cf6' }] },
+    options:{ responsive:true, maintainAspectRatio:false }
+  });
+  makeChart(document.getElementById('forecastAccuracyChart'), {
+    type:'line', data:{
+      labels:months,
+      datasets:[
+        { label:'B2B', data:[90,91,89,92,91,93,92,90,93,94,92,93], borderColor:'#3b82f6' },
+        { label:'DTC', data:[80,78,75,73,70,68,72,71,69,67,66,68], borderColor:'#ef4444' }
+      ]
+    },
+    options:{ plugins:{ title:{ display:true, text:'Forecast Accuracy %' } }, responsive:true, maintainAspectRatio:false }
+  });
+  makeChart(document.getElementById('inventoryHealthChart'), {
+    type:'scatter', data:{
+      datasets:[
+        { label:'Healthy', data:[{x:8.5,y:96}], backgroundColor:'#22c55e', pointRadius:8 },
+        { label:'Excess', data:[{x:3.2,y:98},{x:4.1,y:97}], backgroundColor:'#f59e0b', pointRadius:8 },
+        { label:'Stockout Risk', data:[{x:12.1,y:92},{x:14.3,y:90}], backgroundColor:'#ef4444', pointRadius:8 }
+      ]
+    },
+    options:{ scales:{ x:{ title:{ text:'Inventory Turns' } }, y:{ title:{ text:'Fill Rate %' } } }, responsive:true, maintainAspectRatio:false }
+  });
+  makeChart(document.getElementById('approvalChart'), {
+    type:'line', data:{ labels:['Week1','Week2','Week3','Week4'], datasets:[{ label:'Avg Approval h', data:[4.5,4.1,3.9,4.2], borderColor:'#3b82f6' }] },
+    options:{ responsive:true, maintainAspectRatio:false }
+  });
 
-    // DEMAND & INVENTORY
-    new Chart(document.getElementById('forecastAccuracyChart'), {
-      type: 'line', data: {
-        labels: months,
-        datasets: [
-          { label:'B2B', data:[90,91,89,92,91,93,92,90,93,94,92,93], borderColor:'#3b82f6' },
-          { label:'DTC', data:[80,78,75,73,70,68,72,71,69,67,66,68], borderColor:'#ef4444' }
-        ]
-      },
-      options: { plugins:{title:{display:true,text:'Forecast Accuracy %'}}, responsive:true, maintainAspectRatio:false }
+  /* Mobile label density / legend readability — data untouched */
+  var narrowMQ = window.matchMedia('(max-width: 640px)');
+  function tuneChartsForViewport() {
+    var narrow = narrowMQ.matches;
+    charts.forEach(function(ch){
+      if (!ch) return;
+      var opts = ch.options;
+      var labelCount = (ch.data.labels || []).length;
+      if (opts.scales) {
+        Object.keys(opts.scales).forEach(function(key){
+          var sc = opts.scales[key];
+          if (!sc) return;
+          sc.ticks = sc.ticks || {};
+          if (narrow) {
+            sc.ticks.font = Object.assign({}, sc.ticks.font, { size:10 });
+            if (key === 'x' && labelCount > 8) { sc.ticks.maxTicksLimit = 6; sc.ticks.maxRotation = 0; }
+            else if (key === 'x' && labelCount > 0) { sc.ticks.maxRotation = 60; sc.ticks.autoSkip = true; }
+          } else {
+            if (sc.ticks.font) delete sc.ticks.font;
+            delete sc.ticks.maxTicksLimit;
+            if (key === 'x') sc.ticks.maxRotation = 50;
+          }
+        });
+      }
+      if (opts.plugins && opts.plugins.legend) {
+        var lg = opts.plugins.legend;
+        lg.labels = lg.labels || {};
+        if (narrow) {
+          lg.labels.font = Object.assign({}, lg.labels.font, { size:10 });
+          lg.labels.boxWidth = 12;
+          if (ch.config.type === 'doughnut') lg.position = 'bottom';
+        } else {
+          if (lg.labels.font) delete lg.labels.font;
+          delete lg.labels.boxWidth;
+          if (ch.config.type === 'doughnut') lg.position = 'top';
+        }
+      }
+      ch.update('none');
     });
-    new Chart(document.getElementById('inventoryHealthChart'), {
-      type: 'scatter', data: {
-        datasets: [
-          { label:'Healthy', data:[{x:8.5,y:96}], backgroundColor:'#22c55e', pointRadius:8 },
-          { label:'Excess', data:[{x:3.2,y:98},{x:4.1,y:97}], backgroundColor:'#f59e0b', pointRadius:8 },
-          { label:'Stockout Risk', data:[{x:12.1,y:92},{x:14.3,y:90}], backgroundColor:'#ef4444', pointRadius:8 }
-        ]
-      },
-      options: { scales: { x:{title:{text:'Inventory Turns'}}, y:{title:{text:'Fill Rate %'}} }, responsive:true, maintainAspectRatio:false }
-    });
+  }
+  if (typeof narrowMQ.addEventListener === 'function') narrowMQ.addEventListener('change', tuneChartsForViewport);
+  else if (typeof narrowMQ.addListener === 'function') narrowMQ.addListener(tuneChartsForViewport);
+  tuneChartsForViewport();
 
-    // GOVERNANCE
-    new Chart(document.getElementById('approvalChart'), {
-      type: 'line', data: { labels:['Week1','Week2','Week3','Week4'], datasets:[{ label:'Avg Approval h', data:[4.5,4.1,3.9,4.2], borderColor:'#3b82f6' }] },
-      options: { responsive:true, maintainAspectRatio:false }
-    });
-  })();
+  console.info('[PROCURE360] charts ready: ' + charts.length + ' rendered.');
+})();
 </script>
 </body>
 </html>
+<!-- END OF FILE · PROCURE360 index.html · If this line is not the last line of your saved file, the copy was truncated — re-copy from the top. -->
